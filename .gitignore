@@ -1,0 +1,12 @@
+# Exclude InfoCAD binary model files & temp files
+*.fem
+*.esw
+*.rsw
+*.ros
+*.bak
+*.tmp
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

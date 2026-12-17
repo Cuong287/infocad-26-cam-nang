@@ -1,0 +1,46 @@
+{
+  "name": "SanDam_HaiPhuong_LoMo_TCVN",
+  "description": "San dam hai phuong 3x2 nhip (18.0x10.8m), h=140mm, dam 300x500, lo mo cau thang 3.0x2.4m, B25 TCVN",
+  "grid_x": [
+    0.0,
+    6.0,
+    12.0,
+    18.0
+  ],
+  "grid_y": [
+    0.0,
+    5.4,
+    10.8
+  ],
+  "mesh_size_m": 0.75,
+  "thickness_m": 0.14,
+  "concrete": "B25",
+  "openings": [
+    {
+      "x1": 6.0,
+      "x2": 9.0,
+      "y1": 5.4,
+      "y2": 7.8,
+      "name": "Lo_CauThang"
+    }
+  ],
+  "beams": {
+    "perimeter": {
+      "height": 0.5,
+      "width": 0.3
+    },
+    "interior_x": {
+      "height": 0.5,
+      "width": 0.3
+    },
+    "interior_y": {
+      "height": 0.5,
+      "width": 0.3
+    }
+  },
+  "supports": "grid_columns",
+  "sdl_kn_m2": 2.0,
+  "live_kn_m2": 2.5,
+  "checkerboard_live": true,
+  "code": "TCVN"
+}

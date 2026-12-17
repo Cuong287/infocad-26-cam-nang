@@ -1,0 +1,1482 @@
+{
+  "schema_version": 1,
+  "name": "01_Cau_Dan_Thep_Warren_60m",
+  "description": "Cau dan thep Warren doi nhip 60m (10x6m), rong 8m, cao 7.5m, S 355 (HEB 360/HEA 260/IPE 450/IPE 200), EN 1991-2 LM1",
+  "units": "m",
+  "z_axis": "up",
+  "materials": {
+    "S355": {
+      "name": "S 355",
+      "linear_elastic": true
+    }
+  },
+  "sections": {
+    "CHORD_HEB360": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "HEB 360",
+      "description": "Thanh canh tren/duoi dan Warren HEB 360"
+    },
+    "DIAG_HEA260": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "HEA 260",
+      "description": "Thanh xien & thanh dung dan Warren HEA 260 (khop 2 dau)"
+    },
+    "XBEAM_IPE450": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "IPE 450",
+      "description": "Dam ngang mat cau IPE 450"
+    },
+    "BRACE_IPE200": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "IPE 200",
+      "description": "He giang gio tren/duoi IPE 200 (khop 2 dau)"
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 2,
+      "x": 6.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 3,
+      "x": 12.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 4,
+      "x": 18.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 5,
+      "x": 24.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 6,
+      "x": 30.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 7,
+      "x": 36.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 8,
+      "x": 42.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 9,
+      "x": 48.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 10,
+      "x": 54.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 11,
+      "x": 60.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 12,
+      "x": 6.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 13,
+      "x": 12.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 14,
+      "x": 18.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 15,
+      "x": 24.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 16,
+      "x": 30.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 17,
+      "x": 36.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 18,
+      "x": 42.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 19,
+      "x": 48.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 20,
+      "x": 54.0,
+      "y": 0.0,
+      "z": 7.5
+    },
+    {
+      "id": 21,
+      "x": 0.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 22,
+      "x": 6.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 23,
+      "x": 12.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 24,
+      "x": 18.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 25,
+      "x": 24.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 26,
+      "x": 30.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 27,
+      "x": 36.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 28,
+      "x": 42.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 29,
+      "x": 48.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 30,
+      "x": 54.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 31,
+      "x": 60.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 32,
+      "x": 6.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 33,
+      "x": 12.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 34,
+      "x": 18.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 35,
+      "x": 24.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 36,
+      "x": 30.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 37,
+      "x": 36.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 38,
+      "x": 42.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 39,
+      "x": 48.0,
+      "y": 8.0,
+      "z": 7.5
+    },
+    {
+      "id": 40,
+      "x": 54.0,
+      "y": 8.0,
+      "z": 7.5
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "type": "rs",
+      "start": 1,
+      "end": 2,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 2,
+      "type": "rs",
+      "start": 2,
+      "end": 3,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 3,
+      "type": "rs",
+      "start": 3,
+      "end": 4,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 4,
+      "type": "rs",
+      "start": 4,
+      "end": 5,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 5,
+      "type": "rs",
+      "start": 5,
+      "end": 6,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 6,
+      "type": "rs",
+      "start": 6,
+      "end": 7,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 7,
+      "type": "rs",
+      "start": 7,
+      "end": 8,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 8,
+      "type": "rs",
+      "start": 8,
+      "end": 9,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 9,
+      "type": "rs",
+      "start": 9,
+      "end": 10,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 10,
+      "type": "rs",
+      "start": 10,
+      "end": 11,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 11,
+      "type": "rs",
+      "start": 12,
+      "end": 13,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 12,
+      "type": "rs",
+      "start": 13,
+      "end": 14,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 13,
+      "type": "rs",
+      "start": 14,
+      "end": 15,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 14,
+      "type": "rs",
+      "start": 15,
+      "end": 16,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 15,
+      "type": "rs",
+      "start": 16,
+      "end": 17,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 16,
+      "type": "rs",
+      "start": 17,
+      "end": 18,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 17,
+      "type": "rs",
+      "start": 18,
+      "end": 19,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 18,
+      "type": "rs",
+      "start": 19,
+      "end": 20,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 19,
+      "type": "rs",
+      "start": 1,
+      "end": 12,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 20,
+      "type": "rs",
+      "start": 12,
+      "end": 3,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 21,
+      "type": "rs",
+      "start": 3,
+      "end": 14,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 22,
+      "type": "rs",
+      "start": 14,
+      "end": 5,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 23,
+      "type": "rs",
+      "start": 5,
+      "end": 16,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 24,
+      "type": "rs",
+      "start": 16,
+      "end": 7,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 25,
+      "type": "rs",
+      "start": 7,
+      "end": 18,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 26,
+      "type": "rs",
+      "start": 18,
+      "end": 9,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 27,
+      "type": "rs",
+      "start": 9,
+      "end": 20,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 28,
+      "type": "rs",
+      "start": 20,
+      "end": 11,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 29,
+      "type": "rs",
+      "start": 2,
+      "end": 12,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 30,
+      "type": "rs",
+      "start": 3,
+      "end": 13,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 31,
+      "type": "rs",
+      "start": 4,
+      "end": 14,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 32,
+      "type": "rs",
+      "start": 5,
+      "end": 15,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 33,
+      "type": "rs",
+      "start": 6,
+      "end": 16,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 34,
+      "type": "rs",
+      "start": 7,
+      "end": 17,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 35,
+      "type": "rs",
+      "start": 8,
+      "end": 18,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 36,
+      "type": "rs",
+      "start": 9,
+      "end": 19,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 37,
+      "type": "rs",
+      "start": 10,
+      "end": 20,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 38,
+      "type": "rs",
+      "start": 21,
+      "end": 22,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 39,
+      "type": "rs",
+      "start": 22,
+      "end": 23,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 40,
+      "type": "rs",
+      "start": 23,
+      "end": 24,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 41,
+      "type": "rs",
+      "start": 24,
+      "end": 25,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 42,
+      "type": "rs",
+      "start": 25,
+      "end": 26,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 43,
+      "type": "rs",
+      "start": 26,
+      "end": 27,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 44,
+      "type": "rs",
+      "start": 27,
+      "end": 28,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 45,
+      "type": "rs",
+      "start": 28,
+      "end": 29,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 46,
+      "type": "rs",
+      "start": 29,
+      "end": 30,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 47,
+      "type": "rs",
+      "start": 30,
+      "end": 31,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 48,
+      "type": "rs",
+      "start": 32,
+      "end": 33,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 49,
+      "type": "rs",
+      "start": 33,
+      "end": 34,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 50,
+      "type": "rs",
+      "start": 34,
+      "end": 35,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 51,
+      "type": "rs",
+      "start": 35,
+      "end": 36,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 52,
+      "type": "rs",
+      "start": 36,
+      "end": 37,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 53,
+      "type": "rs",
+      "start": 37,
+      "end": 38,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 54,
+      "type": "rs",
+      "start": 38,
+      "end": 39,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 55,
+      "type": "rs",
+      "start": 39,
+      "end": 40,
+      "section": "CHORD_HEB360"
+    },
+    {
+      "id": 56,
+      "type": "rs",
+      "start": 21,
+      "end": 32,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 57,
+      "type": "rs",
+      "start": 32,
+      "end": 23,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 58,
+      "type": "rs",
+      "start": 23,
+      "end": 34,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 59,
+      "type": "rs",
+      "start": 34,
+      "end": 25,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 60,
+      "type": "rs",
+      "start": 25,
+      "end": 36,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 61,
+      "type": "rs",
+      "start": 36,
+      "end": 27,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 62,
+      "type": "rs",
+      "start": 27,
+      "end": 38,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 63,
+      "type": "rs",
+      "start": 38,
+      "end": 29,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 64,
+      "type": "rs",
+      "start": 29,
+      "end": 40,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 65,
+      "type": "rs",
+      "start": 40,
+      "end": 31,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 66,
+      "type": "rs",
+      "start": 22,
+      "end": 32,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 67,
+      "type": "rs",
+      "start": 23,
+      "end": 33,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 68,
+      "type": "rs",
+      "start": 24,
+      "end": 34,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 69,
+      "type": "rs",
+      "start": 25,
+      "end": 35,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 70,
+      "type": "rs",
+      "start": 26,
+      "end": 36,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 71,
+      "type": "rs",
+      "start": 27,
+      "end": 37,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 72,
+      "type": "rs",
+      "start": 28,
+      "end": 38,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 73,
+      "type": "rs",
+      "start": 29,
+      "end": 39,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 74,
+      "type": "rs",
+      "start": 30,
+      "end": 40,
+      "section": "DIAG_HEA260",
+      "truss": true
+    },
+    {
+      "id": 75,
+      "type": "rs",
+      "start": 1,
+      "end": 21,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 76,
+      "type": "rs",
+      "start": 2,
+      "end": 22,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 77,
+      "type": "rs",
+      "start": 3,
+      "end": 23,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 78,
+      "type": "rs",
+      "start": 4,
+      "end": 24,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 79,
+      "type": "rs",
+      "start": 5,
+      "end": 25,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 80,
+      "type": "rs",
+      "start": 6,
+      "end": 26,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 81,
+      "type": "rs",
+      "start": 7,
+      "end": 27,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 82,
+      "type": "rs",
+      "start": 8,
+      "end": 28,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 83,
+      "type": "rs",
+      "start": 9,
+      "end": 29,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 84,
+      "type": "rs",
+      "start": 10,
+      "end": 30,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 85,
+      "type": "rs",
+      "start": 11,
+      "end": 31,
+      "section": "XBEAM_IPE450"
+    },
+    {
+      "id": 86,
+      "type": "rs",
+      "start": 12,
+      "end": 32,
+      "section": "BRACE_IPE200"
+    },
+    {
+      "id": 87,
+      "type": "rs",
+      "start": 13,
+      "end": 33,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 88,
+      "type": "rs",
+      "start": 14,
+      "end": 34,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 89,
+      "type": "rs",
+      "start": 15,
+      "end": 35,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 90,
+      "type": "rs",
+      "start": 16,
+      "end": 36,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 91,
+      "type": "rs",
+      "start": 17,
+      "end": 37,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 92,
+      "type": "rs",
+      "start": 18,
+      "end": 38,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 93,
+      "type": "rs",
+      "start": 19,
+      "end": 39,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 94,
+      "type": "rs",
+      "start": 20,
+      "end": 40,
+      "section": "BRACE_IPE200"
+    },
+    {
+      "id": 95,
+      "type": "rs",
+      "start": 12,
+      "end": 33,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 96,
+      "type": "rs",
+      "start": 32,
+      "end": 13,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 97,
+      "type": "rs",
+      "start": 13,
+      "end": 34,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 98,
+      "type": "rs",
+      "start": 33,
+      "end": 14,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 99,
+      "type": "rs",
+      "start": 14,
+      "end": 35,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 100,
+      "type": "rs",
+      "start": 34,
+      "end": 15,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 101,
+      "type": "rs",
+      "start": 15,
+      "end": 36,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 102,
+      "type": "rs",
+      "start": 35,
+      "end": 16,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 103,
+      "type": "rs",
+      "start": 16,
+      "end": 37,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 104,
+      "type": "rs",
+      "start": 36,
+      "end": 17,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 105,
+      "type": "rs",
+      "start": 17,
+      "end": 38,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 106,
+      "type": "rs",
+      "start": 37,
+      "end": 18,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 107,
+      "type": "rs",
+      "start": 18,
+      "end": 39,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 108,
+      "type": "rs",
+      "start": 38,
+      "end": 19,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 109,
+      "type": "rs",
+      "start": 19,
+      "end": 40,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 110,
+      "type": "rs",
+      "start": 39,
+      "end": 20,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 111,
+      "type": "rs",
+      "start": 1,
+      "end": 22,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 112,
+      "type": "rs",
+      "start": 21,
+      "end": 2,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 113,
+      "type": "rs",
+      "start": 2,
+      "end": 23,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 114,
+      "type": "rs",
+      "start": 22,
+      "end": 3,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 115,
+      "type": "rs",
+      "start": 3,
+      "end": 24,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 116,
+      "type": "rs",
+      "start": 23,
+      "end": 4,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 117,
+      "type": "rs",
+      "start": 4,
+      "end": 25,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 118,
+      "type": "rs",
+      "start": 24,
+      "end": 5,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 119,
+      "type": "rs",
+      "start": 5,
+      "end": 26,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 120,
+      "type": "rs",
+      "start": 25,
+      "end": 6,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 121,
+      "type": "rs",
+      "start": 6,
+      "end": 27,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 122,
+      "type": "rs",
+      "start": 26,
+      "end": 7,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 123,
+      "type": "rs",
+      "start": 7,
+      "end": 28,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 124,
+      "type": "rs",
+      "start": 27,
+      "end": 8,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 125,
+      "type": "rs",
+      "start": 8,
+      "end": 29,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 126,
+      "type": "rs",
+      "start": 28,
+      "end": 9,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 127,
+      "type": "rs",
+      "start": 9,
+      "end": 30,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 128,
+      "type": "rs",
+      "start": 29,
+      "end": 10,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 129,
+      "type": "rs",
+      "start": 10,
+      "end": 31,
+      "section": "BRACE_IPE200",
+      "truss": true
+    },
+    {
+      "id": 130,
+      "type": "rs",
+      "start": 30,
+      "end": 11,
+      "section": "BRACE_IPE200",
+      "truss": true
+    }
+  ],
+  "supports": [
+    {
+      "node": 1,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed"
+    },
+    {
+      "node": 21,
+      "ux": "fixed",
+      "uy": "free",
+      "uz": "fixed"
+    },
+    {
+      "node": 11,
+      "ux": "free",
+      "uy": "fixed",
+      "uz": "fixed"
+    },
+    {
+      "node": 31,
+      "ux": "free",
+      "uy": "free",
+      "uz": "fixed"
+    }
+  ],
+  "load_cases": [
+    {
+      "id": 1,
+      "description": "G1 - Tu trong ket cau dan thep Warren 60m (S 355)",
+      "loads": [
+        {
+          "kind": "dead_load",
+          "z_factor": 1.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "G2 - Tinh tai mat cau SDL 40 kN/m (ban mat cau, lop phu, lan can)",
+      "loads": [
+        {
+          "kind": "beam_line_load",
+          "members": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 8.0,
+          "qz": -30.0
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            75,
+            85
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 8.0,
+          "qz": -15.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "description": "Q_LM1 - Hoat tai cau duong bo EN 1991-2 LM1 (UDL 39.5 kN/m + Tandem 1000 kN tai giua nhip)",
+      "loads": [
+        {
+          "kind": "beam_line_load",
+          "members": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 8.0,
+          "qz": -29.625
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            75,
+            85
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 8.0,
+          "qz": -14.8125
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 80,
+          "local": false,
+          "u": 1.5,
+          "fz": -270.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 80,
+          "local": false,
+          "u": 3.5,
+          "fz": -270.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 80,
+          "local": false,
+          "u": 4.5,
+          "fz": -180.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 80,
+          "local": false,
+          "u": 6.5,
+          "fz": -180.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 81,
+          "local": false,
+          "u": 1.5,
+          "fz": -30.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 81,
+          "local": false,
+          "u": 3.5,
+          "fz": -30.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 81,
+          "local": false,
+          "u": 4.5,
+          "fz": -20.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 81,
+          "local": false,
+          "u": 6.5,
+          "fz": -20.0
+        }
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "id": 1,
+      "description": "ULS - EN 1990 Cau (1.35*G1 + 1.35*G2 + 1.35*Q_LM1)",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.35
+        },
+        {
+          "lc": 2,
+          "group": "PERMANENT",
+          "factor": 1.35
+        },
+        {
+          "lc": 3,
+          "group": "INCLUSIVE",
+          "factor": 1.35
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "SLS - Dac trung kiem tra do vong (1.00*G1 + 1.00*G2 + 1.00*Q_LM1)",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.0
+        },
+        {
+          "lc": 2,
+          "group": "PERMANENT",
+          "factor": 1.0
+        },
+        {
+          "lc": 3,
+          "group": "INCLUSIVE",
+          "factor": 1.0
+        }
+      ]
+    }
+  ]
+}

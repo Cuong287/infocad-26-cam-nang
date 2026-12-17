@@ -1,0 +1,833 @@
+{
+  "schema_version": 1,
+  "name": "Cau_DamHop_LienTuc_145m",
+  "description": "Cau dam hop BTCT lien tuc 3 nhip thay doi chieu cao 40+65+40=145m, 2 tru rong H=12m, C 40/50, EN 1991-2 LM1",
+  "units": "m",
+  "z_axis": "up",
+  "national_code": "EC_Standard_EN",
+  "materials": {
+    "C40": {
+      "name": "C 40/50",
+      "linear_elastic": true
+    }
+  },
+  "sections": {
+    "BOX_PIER_H34": {
+      "kind": "generic",
+      "material": "C40",
+      "description": "Dam hop dinh tru H=3.4m (B=12.0m, t_bot=0.55m, t_web=0.60m)",
+      "A": 9.964,
+      "Ix": 29.09409,
+      "Iy": 17.14769,
+      "Iz": 78.36389,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "STANDARD"
+    },
+    "BOX_TRANS_H26": {
+      "kind": "generic",
+      "material": "C40",
+      "description": "Dam hop chuyen tiep H=2.6m (B=12.0m, t_bot=0.38m, t_web=0.50m)",
+      "A": 7.732,
+      "Ix": 15.70765,
+      "Iy": 7.96528,
+      "Iz": 65.54449,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "STANDARD"
+    },
+    "BOX_MID_H20": {
+      "kind": "generic",
+      "material": "C40",
+      "description": "Dam hop giua nhip H=2.0m (B=12.0m, t_bot=0.25m, t_web=0.45m)",
+      "A": 6.283,
+      "Ix": 8.0794,
+      "Iy": 3.63506,
+      "Iz": 57.51304,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "STANDARD"
+    },
+    "BOX_ABUT_H22": {
+      "kind": "generic",
+      "material": "C40",
+      "description": "Dam hop dau mo H=2.2m (B=12.0m, t_bot=0.35m, t_web=0.55m)",
+      "A": 7.327,
+      "Ix": 10.93978,
+      "Iy": 5.21369,
+      "Iz": 62.78497,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "STANDARD"
+    },
+    "PIER_HOLLOW_24x55": {
+      "kind": "generic",
+      "material": "C40",
+      "description": "Tru hop rong BTCT 2.4x5.5m thanh day 0.45m (H=12.0m)",
+      "A": 6.3,
+      "Ix": 12.46799,
+      "Iy": 5.04225,
+      "Iz": 21.108,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "STANDARD"
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 2,
+      "x": 5.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 3,
+      "x": 10.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 4,
+      "x": 15.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 5,
+      "x": 20.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 6,
+      "x": 25.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 7,
+      "x": 30.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 8,
+      "x": 35.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 9,
+      "x": 40.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 10,
+      "x": 45.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 11,
+      "x": 50.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 12,
+      "x": 55.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 13,
+      "x": 60.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 14,
+      "x": 65.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 15,
+      "x": 70.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 16,
+      "x": 75.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 17,
+      "x": 80.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 18,
+      "x": 85.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 19,
+      "x": 90.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 20,
+      "x": 95.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 21,
+      "x": 100.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 22,
+      "x": 105.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 23,
+      "x": 110.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 24,
+      "x": 115.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 25,
+      "x": 120.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 26,
+      "x": 125.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 27,
+      "x": 130.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 28,
+      "x": 135.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 29,
+      "x": 140.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 30,
+      "x": 145.0,
+      "y": 0.0,
+      "z": 12.0
+    },
+    {
+      "id": 31,
+      "x": 40.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 32,
+      "x": 40.0,
+      "y": 0.0,
+      "z": 3.0
+    },
+    {
+      "id": 33,
+      "x": 40.0,
+      "y": 0.0,
+      "z": 6.0
+    },
+    {
+      "id": 34,
+      "x": 40.0,
+      "y": 0.0,
+      "z": 9.0
+    },
+    {
+      "id": 35,
+      "x": 105.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 36,
+      "x": 105.0,
+      "y": 0.0,
+      "z": 3.0
+    },
+    {
+      "id": 37,
+      "x": 105.0,
+      "y": 0.0,
+      "z": 6.0
+    },
+    {
+      "id": 38,
+      "x": 105.0,
+      "y": 0.0,
+      "z": 9.0
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "type": "rs",
+      "start": 1,
+      "end": 2,
+      "section": "BOX_ABUT_H22"
+    },
+    {
+      "id": 2,
+      "type": "rs",
+      "start": 2,
+      "end": 3,
+      "section": "BOX_ABUT_H22"
+    },
+    {
+      "id": 3,
+      "type": "rs",
+      "start": 3,
+      "end": 4,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 4,
+      "type": "rs",
+      "start": 4,
+      "end": 5,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 5,
+      "type": "rs",
+      "start": 5,
+      "end": 6,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 6,
+      "type": "rs",
+      "start": 6,
+      "end": 7,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 7,
+      "type": "rs",
+      "start": 7,
+      "end": 8,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 8,
+      "type": "rs",
+      "start": 8,
+      "end": 9,
+      "section": "BOX_PIER_H34"
+    },
+    {
+      "id": 9,
+      "type": "rs",
+      "start": 9,
+      "end": 10,
+      "section": "BOX_PIER_H34"
+    },
+    {
+      "id": 10,
+      "type": "rs",
+      "start": 10,
+      "end": 11,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 11,
+      "type": "rs",
+      "start": 11,
+      "end": 12,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 12,
+      "type": "rs",
+      "start": 12,
+      "end": 13,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 13,
+      "type": "rs",
+      "start": 13,
+      "end": 14,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 14,
+      "type": "rs",
+      "start": 14,
+      "end": 15,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 15,
+      "type": "rs",
+      "start": 15,
+      "end": 16,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 16,
+      "type": "rs",
+      "start": 16,
+      "end": 17,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 17,
+      "type": "rs",
+      "start": 17,
+      "end": 18,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 18,
+      "type": "rs",
+      "start": 18,
+      "end": 19,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 19,
+      "type": "rs",
+      "start": 19,
+      "end": 20,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 20,
+      "type": "rs",
+      "start": 20,
+      "end": 21,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 21,
+      "type": "rs",
+      "start": 21,
+      "end": 22,
+      "section": "BOX_PIER_H34"
+    },
+    {
+      "id": 22,
+      "type": "rs",
+      "start": 22,
+      "end": 23,
+      "section": "BOX_PIER_H34"
+    },
+    {
+      "id": 23,
+      "type": "rs",
+      "start": 23,
+      "end": 24,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 24,
+      "type": "rs",
+      "start": 24,
+      "end": 25,
+      "section": "BOX_TRANS_H26"
+    },
+    {
+      "id": 25,
+      "type": "rs",
+      "start": 25,
+      "end": 26,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 26,
+      "type": "rs",
+      "start": 26,
+      "end": 27,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 27,
+      "type": "rs",
+      "start": 27,
+      "end": 28,
+      "section": "BOX_MID_H20"
+    },
+    {
+      "id": 28,
+      "type": "rs",
+      "start": 28,
+      "end": 29,
+      "section": "BOX_ABUT_H22"
+    },
+    {
+      "id": 29,
+      "type": "rs",
+      "start": 29,
+      "end": 30,
+      "section": "BOX_ABUT_H22"
+    },
+    {
+      "id": 30,
+      "type": "rs",
+      "start": 31,
+      "end": 32,
+      "section": "PIER_HOLLOW_24x55"
+    },
+    {
+      "id": 31,
+      "type": "rs",
+      "start": 32,
+      "end": 33,
+      "section": "PIER_HOLLOW_24x55"
+    },
+    {
+      "id": 32,
+      "type": "rs",
+      "start": 33,
+      "end": 34,
+      "section": "PIER_HOLLOW_24x55"
+    },
+    {
+      "id": 33,
+      "type": "rs",
+      "start": 34,
+      "end": 9,
+      "section": "PIER_HOLLOW_24x55"
+    },
+    {
+      "id": 34,
+      "type": "rs",
+      "start": 35,
+      "end": 36,
+      "section": "PIER_HOLLOW_24x55"
+    },
+    {
+      "id": 35,
+      "type": "rs",
+      "start": 36,
+      "end": 37,
+      "section": "PIER_HOLLOW_24x55"
+    },
+    {
+      "id": 36,
+      "type": "rs",
+      "start": 37,
+      "end": 38,
+      "section": "PIER_HOLLOW_24x55"
+    },
+    {
+      "id": 37,
+      "type": "rs",
+      "start": 38,
+      "end": 22,
+      "section": "PIER_HOLLOW_24x55"
+    }
+  ],
+  "supports": [
+    {
+      "node": 31,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 35,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 1,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "free",
+      "rz": "free"
+    },
+    {
+      "node": 30,
+      "ux": "free",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "free",
+      "rz": "free"
+    }
+  ],
+  "load_cases": [
+    {
+      "id": 1,
+      "description": "G1 - Tu trong dam hop thay doi chieu cao va 2 tru rong (C 40/50)",
+      "action_type": "Permanent",
+      "loads": [
+        {
+          "kind": "dead_load",
+          "z_factor": 1.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "G2 - Lop phu be tong nhua, lan can & giai phan cach (32 kN/m)",
+      "action_type": "Permanent",
+      "loads": [
+        {
+          "kind": "beam_line_load",
+          "members": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 5.0,
+          "qz": -32.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "description": "Q1_LM1_Giua - EN 1991-2 LM1 nhip giua 65m (UDL 47 kN/m + TS 2x500 kN @ X=72.5m)",
+      "action_type": "Variable",
+      "loads": [
+        {
+          "kind": "beam_line_load",
+          "members": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 5.0,
+          "qz": -47.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 15,
+          "local": false,
+          "u": 1.9,
+          "fz": -500.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 15,
+          "local": false,
+          "u": 3.1,
+          "fz": -500.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "description": "Q2_LM1_Bien - EN 1991-2 LM1 nhip bien 40m (UDL 47 kN/m + TS 2x500 kN @ X=17.5m)",
+      "action_type": "Variable",
+      "loads": [
+        {
+          "kind": "beam_line_load",
+          "members": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 5.0,
+          "qz": -47.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 4,
+          "local": false,
+          "u": 1.9,
+          "fz": -500.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 4,
+          "local": false,
+          "u": 3.1,
+          "fz": -500.0
+        }
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "id": 1,
+      "description": "ULS1 - Nhip giua bat loi (1.35*G1 + 1.35*G2 + 1.35*Q1_LM1_Giua)",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.35
+        },
+        {
+          "lc": 2,
+          "group": "PERMANENT",
+          "factor": 1.35
+        },
+        {
+          "lc": 3,
+          "group": "INCLUSIVE",
+          "factor": 1.35
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "ULS2 - Nhip bien bat loi (1.35*G1 + 1.35*G2 + 1.35*Q2_LM1_Bien)",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.35
+        },
+        {
+          "lc": 2,
+          "group": "PERMANENT",
+          "factor": 1.35
+        },
+        {
+          "lc": 4,
+          "group": "INCLUSIVE",
+          "factor": 1.35
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "description": "SLS1 - Dac trung nhip giua (1.00*G1 + 1.00*G2 + 1.00*Q1_LM1_Giua)",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.0
+        },
+        {
+          "lc": 2,
+          "group": "PERMANENT",
+          "factor": 1.0
+        },
+        {
+          "lc": 3,
+          "group": "INCLUSIVE",
+          "factor": 1.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "description": "SLS2 - Dac trung nhip bien (1.00*G1 + 1.00*G2 + 1.00*Q2_LM1_Bien)",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.0
+        },
+        {
+          "lc": 2,
+          "group": "PERMANENT",
+          "factor": 1.0
+        },
+        {
+          "lc": 4,
+          "group": "INCLUSIVE",
+          "factor": 1.0
+        }
+      ]
+    }
+  ]
+}

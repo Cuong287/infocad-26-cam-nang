@@ -1,0 +1,25 @@
+{
+  "name": "SanMongBe_NenDanHoi_Winkler",
+  "description": "San mong be BTCT 16x12m, h=600mm, tua nen dan hoi IcxBedding kz=30 MN/m3, B30 TCVN",
+  "grid_x": [
+    0.0,
+    5.5,
+    10.5,
+    16.0
+  ],
+  "grid_y": [
+    0.0,
+    6.0,
+    12.0
+  ],
+  "mesh_size_m": 0.8,
+  "thickness_m": 0.6,
+  "concrete": "B30",
+  "bedding_kz_mn_m3": 30.0,
+  "soil_bearing_mpa": 0.35,
+  "supports": "bedding",
+  "sdl_kn_m2": 15.0,
+  "live_kn_m2": 25.0,
+  "checkerboard_live": false,
+  "code": "TCVN"
+}

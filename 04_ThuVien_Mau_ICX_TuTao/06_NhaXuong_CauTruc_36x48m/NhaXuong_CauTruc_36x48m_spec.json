@@ -1,0 +1,2162 @@
+{
+  "schema_version": 1,
+  "name": "NhaXuong_CauTruc_36x48m",
+  "description": "Nha xuong cong nghiep khung thep 36x48m (7 khung @ 8m, mai 9/11.4m, cau truc 10 tan z=6.5m, giang X, S 355)",
+  "units": "m",
+  "z_axis": "up",
+  "national_code": "EC_Standard_EN",
+  "materials": {
+    "S355": {
+      "name": "S 355",
+      "linear_elastic": true
+    }
+  },
+  "sections": {
+    "COL_HEB400": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "HEB 400",
+      "description": "Cot khung chinh & vai cau truc HEB 400"
+    },
+    "RAFTER_IPE500": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "IPE 500",
+      "description": "Keo mai 36m IPE 500"
+    },
+    "CRANE_HEA400": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "HEA 400",
+      "description": "Dam cau truc 10 tan HEA 400"
+    },
+    "LONG_IPE240": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "IPE 240",
+      "description": "Dam doc bien, dinh mai & thanh chong doc IPE 240"
+    },
+    "BRACE_IPE160": {
+      "kind": "steel",
+      "material": "S355",
+      "profile": "IPE 160",
+      "description": "Giang chu X mai & cot (khop 2 dau) IPE 160"
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 2,
+      "x": 36.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "id": 3,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 6.5
+    },
+    {
+      "id": 4,
+      "x": 36.0,
+      "y": 0.0,
+      "z": 6.5
+    },
+    {
+      "id": 5,
+      "x": 0.8,
+      "y": 0.0,
+      "z": 6.5
+    },
+    {
+      "id": 6,
+      "x": 35.2,
+      "y": 0.0,
+      "z": 6.5
+    },
+    {
+      "id": 7,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 9.0
+    },
+    {
+      "id": 8,
+      "x": 9.0,
+      "y": 0.0,
+      "z": 10.2
+    },
+    {
+      "id": 9,
+      "x": 18.0,
+      "y": 0.0,
+      "z": 11.4
+    },
+    {
+      "id": 10,
+      "x": 27.0,
+      "y": 0.0,
+      "z": 10.2
+    },
+    {
+      "id": 11,
+      "x": 36.0,
+      "y": 0.0,
+      "z": 9.0
+    },
+    {
+      "id": 12,
+      "x": 0.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 13,
+      "x": 36.0,
+      "y": 8.0,
+      "z": 0.0
+    },
+    {
+      "id": 14,
+      "x": 0.0,
+      "y": 8.0,
+      "z": 6.5
+    },
+    {
+      "id": 15,
+      "x": 36.0,
+      "y": 8.0,
+      "z": 6.5
+    },
+    {
+      "id": 16,
+      "x": 0.8,
+      "y": 8.0,
+      "z": 6.5
+    },
+    {
+      "id": 17,
+      "x": 35.2,
+      "y": 8.0,
+      "z": 6.5
+    },
+    {
+      "id": 18,
+      "x": 0.0,
+      "y": 8.0,
+      "z": 9.0
+    },
+    {
+      "id": 19,
+      "x": 9.0,
+      "y": 8.0,
+      "z": 10.2
+    },
+    {
+      "id": 20,
+      "x": 18.0,
+      "y": 8.0,
+      "z": 11.4
+    },
+    {
+      "id": 21,
+      "x": 27.0,
+      "y": 8.0,
+      "z": 10.2
+    },
+    {
+      "id": 22,
+      "x": 36.0,
+      "y": 8.0,
+      "z": 9.0
+    },
+    {
+      "id": 23,
+      "x": 0.0,
+      "y": 16.0,
+      "z": 0.0
+    },
+    {
+      "id": 24,
+      "x": 36.0,
+      "y": 16.0,
+      "z": 0.0
+    },
+    {
+      "id": 25,
+      "x": 0.0,
+      "y": 16.0,
+      "z": 6.5
+    },
+    {
+      "id": 26,
+      "x": 36.0,
+      "y": 16.0,
+      "z": 6.5
+    },
+    {
+      "id": 27,
+      "x": 0.8,
+      "y": 16.0,
+      "z": 6.5
+    },
+    {
+      "id": 28,
+      "x": 35.2,
+      "y": 16.0,
+      "z": 6.5
+    },
+    {
+      "id": 29,
+      "x": 0.0,
+      "y": 16.0,
+      "z": 9.0
+    },
+    {
+      "id": 30,
+      "x": 9.0,
+      "y": 16.0,
+      "z": 10.2
+    },
+    {
+      "id": 31,
+      "x": 18.0,
+      "y": 16.0,
+      "z": 11.4
+    },
+    {
+      "id": 32,
+      "x": 27.0,
+      "y": 16.0,
+      "z": 10.2
+    },
+    {
+      "id": 33,
+      "x": 36.0,
+      "y": 16.0,
+      "z": 9.0
+    },
+    {
+      "id": 34,
+      "x": 0.0,
+      "y": 24.0,
+      "z": 0.0
+    },
+    {
+      "id": 35,
+      "x": 36.0,
+      "y": 24.0,
+      "z": 0.0
+    },
+    {
+      "id": 36,
+      "x": 0.0,
+      "y": 24.0,
+      "z": 6.5
+    },
+    {
+      "id": 37,
+      "x": 36.0,
+      "y": 24.0,
+      "z": 6.5
+    },
+    {
+      "id": 38,
+      "x": 0.8,
+      "y": 24.0,
+      "z": 6.5
+    },
+    {
+      "id": 39,
+      "x": 35.2,
+      "y": 24.0,
+      "z": 6.5
+    },
+    {
+      "id": 40,
+      "x": 0.0,
+      "y": 24.0,
+      "z": 9.0
+    },
+    {
+      "id": 41,
+      "x": 9.0,
+      "y": 24.0,
+      "z": 10.2
+    },
+    {
+      "id": 42,
+      "x": 18.0,
+      "y": 24.0,
+      "z": 11.4
+    },
+    {
+      "id": 43,
+      "x": 27.0,
+      "y": 24.0,
+      "z": 10.2
+    },
+    {
+      "id": 44,
+      "x": 36.0,
+      "y": 24.0,
+      "z": 9.0
+    },
+    {
+      "id": 45,
+      "x": 0.0,
+      "y": 32.0,
+      "z": 0.0
+    },
+    {
+      "id": 46,
+      "x": 36.0,
+      "y": 32.0,
+      "z": 0.0
+    },
+    {
+      "id": 47,
+      "x": 0.0,
+      "y": 32.0,
+      "z": 6.5
+    },
+    {
+      "id": 48,
+      "x": 36.0,
+      "y": 32.0,
+      "z": 6.5
+    },
+    {
+      "id": 49,
+      "x": 0.8,
+      "y": 32.0,
+      "z": 6.5
+    },
+    {
+      "id": 50,
+      "x": 35.2,
+      "y": 32.0,
+      "z": 6.5
+    },
+    {
+      "id": 51,
+      "x": 0.0,
+      "y": 32.0,
+      "z": 9.0
+    },
+    {
+      "id": 52,
+      "x": 9.0,
+      "y": 32.0,
+      "z": 10.2
+    },
+    {
+      "id": 53,
+      "x": 18.0,
+      "y": 32.0,
+      "z": 11.4
+    },
+    {
+      "id": 54,
+      "x": 27.0,
+      "y": 32.0,
+      "z": 10.2
+    },
+    {
+      "id": 55,
+      "x": 36.0,
+      "y": 32.0,
+      "z": 9.0
+    },
+    {
+      "id": 56,
+      "x": 0.0,
+      "y": 40.0,
+      "z": 0.0
+    },
+    {
+      "id": 57,
+      "x": 36.0,
+      "y": 40.0,
+      "z": 0.0
+    },
+    {
+      "id": 58,
+      "x": 0.0,
+      "y": 40.0,
+      "z": 6.5
+    },
+    {
+      "id": 59,
+      "x": 36.0,
+      "y": 40.0,
+      "z": 6.5
+    },
+    {
+      "id": 60,
+      "x": 0.8,
+      "y": 40.0,
+      "z": 6.5
+    },
+    {
+      "id": 61,
+      "x": 35.2,
+      "y": 40.0,
+      "z": 6.5
+    },
+    {
+      "id": 62,
+      "x": 0.0,
+      "y": 40.0,
+      "z": 9.0
+    },
+    {
+      "id": 63,
+      "x": 9.0,
+      "y": 40.0,
+      "z": 10.2
+    },
+    {
+      "id": 64,
+      "x": 18.0,
+      "y": 40.0,
+      "z": 11.4
+    },
+    {
+      "id": 65,
+      "x": 27.0,
+      "y": 40.0,
+      "z": 10.2
+    },
+    {
+      "id": 66,
+      "x": 36.0,
+      "y": 40.0,
+      "z": 9.0
+    },
+    {
+      "id": 67,
+      "x": 0.0,
+      "y": 48.0,
+      "z": 0.0
+    },
+    {
+      "id": 68,
+      "x": 36.0,
+      "y": 48.0,
+      "z": 0.0
+    },
+    {
+      "id": 69,
+      "x": 0.0,
+      "y": 48.0,
+      "z": 6.5
+    },
+    {
+      "id": 70,
+      "x": 36.0,
+      "y": 48.0,
+      "z": 6.5
+    },
+    {
+      "id": 71,
+      "x": 0.8,
+      "y": 48.0,
+      "z": 6.5
+    },
+    {
+      "id": 72,
+      "x": 35.2,
+      "y": 48.0,
+      "z": 6.5
+    },
+    {
+      "id": 73,
+      "x": 0.0,
+      "y": 48.0,
+      "z": 9.0
+    },
+    {
+      "id": 74,
+      "x": 9.0,
+      "y": 48.0,
+      "z": 10.2
+    },
+    {
+      "id": 75,
+      "x": 18.0,
+      "y": 48.0,
+      "z": 11.4
+    },
+    {
+      "id": 76,
+      "x": 27.0,
+      "y": 48.0,
+      "z": 10.2
+    },
+    {
+      "id": 77,
+      "x": 36.0,
+      "y": 48.0,
+      "z": 9.0
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "type": "rs",
+      "start": 1,
+      "end": 3,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 2,
+      "type": "rs",
+      "start": 3,
+      "end": 7,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 3,
+      "type": "rs",
+      "start": 2,
+      "end": 4,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 4,
+      "type": "rs",
+      "start": 4,
+      "end": 11,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 5,
+      "type": "rs",
+      "start": 3,
+      "end": 5,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 6,
+      "type": "rs",
+      "start": 4,
+      "end": 6,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 7,
+      "type": "rs",
+      "start": 7,
+      "end": 8,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 8,
+      "type": "rs",
+      "start": 8,
+      "end": 9,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 9,
+      "type": "rs",
+      "start": 9,
+      "end": 10,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 10,
+      "type": "rs",
+      "start": 10,
+      "end": 11,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 11,
+      "type": "rs",
+      "start": 12,
+      "end": 14,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 12,
+      "type": "rs",
+      "start": 14,
+      "end": 18,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 13,
+      "type": "rs",
+      "start": 13,
+      "end": 15,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 14,
+      "type": "rs",
+      "start": 15,
+      "end": 22,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 15,
+      "type": "rs",
+      "start": 14,
+      "end": 16,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 16,
+      "type": "rs",
+      "start": 15,
+      "end": 17,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 17,
+      "type": "rs",
+      "start": 18,
+      "end": 19,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 18,
+      "type": "rs",
+      "start": 19,
+      "end": 20,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 19,
+      "type": "rs",
+      "start": 20,
+      "end": 21,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 20,
+      "type": "rs",
+      "start": 21,
+      "end": 22,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 21,
+      "type": "rs",
+      "start": 23,
+      "end": 25,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 22,
+      "type": "rs",
+      "start": 25,
+      "end": 29,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 23,
+      "type": "rs",
+      "start": 24,
+      "end": 26,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 24,
+      "type": "rs",
+      "start": 26,
+      "end": 33,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 25,
+      "type": "rs",
+      "start": 25,
+      "end": 27,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 26,
+      "type": "rs",
+      "start": 26,
+      "end": 28,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 27,
+      "type": "rs",
+      "start": 29,
+      "end": 30,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 28,
+      "type": "rs",
+      "start": 30,
+      "end": 31,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 29,
+      "type": "rs",
+      "start": 31,
+      "end": 32,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 30,
+      "type": "rs",
+      "start": 32,
+      "end": 33,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 31,
+      "type": "rs",
+      "start": 34,
+      "end": 36,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 32,
+      "type": "rs",
+      "start": 36,
+      "end": 40,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 33,
+      "type": "rs",
+      "start": 35,
+      "end": 37,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 34,
+      "type": "rs",
+      "start": 37,
+      "end": 44,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 35,
+      "type": "rs",
+      "start": 36,
+      "end": 38,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 36,
+      "type": "rs",
+      "start": 37,
+      "end": 39,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 37,
+      "type": "rs",
+      "start": 40,
+      "end": 41,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 38,
+      "type": "rs",
+      "start": 41,
+      "end": 42,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 39,
+      "type": "rs",
+      "start": 42,
+      "end": 43,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 40,
+      "type": "rs",
+      "start": 43,
+      "end": 44,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 41,
+      "type": "rs",
+      "start": 45,
+      "end": 47,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 42,
+      "type": "rs",
+      "start": 47,
+      "end": 51,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 43,
+      "type": "rs",
+      "start": 46,
+      "end": 48,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 44,
+      "type": "rs",
+      "start": 48,
+      "end": 55,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 45,
+      "type": "rs",
+      "start": 47,
+      "end": 49,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 46,
+      "type": "rs",
+      "start": 48,
+      "end": 50,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 47,
+      "type": "rs",
+      "start": 51,
+      "end": 52,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 48,
+      "type": "rs",
+      "start": 52,
+      "end": 53,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 49,
+      "type": "rs",
+      "start": 53,
+      "end": 54,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 50,
+      "type": "rs",
+      "start": 54,
+      "end": 55,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 51,
+      "type": "rs",
+      "start": 56,
+      "end": 58,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 52,
+      "type": "rs",
+      "start": 58,
+      "end": 62,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 53,
+      "type": "rs",
+      "start": 57,
+      "end": 59,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 54,
+      "type": "rs",
+      "start": 59,
+      "end": 66,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 55,
+      "type": "rs",
+      "start": 58,
+      "end": 60,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 56,
+      "type": "rs",
+      "start": 59,
+      "end": 61,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 57,
+      "type": "rs",
+      "start": 62,
+      "end": 63,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 58,
+      "type": "rs",
+      "start": 63,
+      "end": 64,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 59,
+      "type": "rs",
+      "start": 64,
+      "end": 65,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 60,
+      "type": "rs",
+      "start": 65,
+      "end": 66,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 61,
+      "type": "rs",
+      "start": 67,
+      "end": 69,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 62,
+      "type": "rs",
+      "start": 69,
+      "end": 73,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 63,
+      "type": "rs",
+      "start": 68,
+      "end": 70,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 64,
+      "type": "rs",
+      "start": 70,
+      "end": 77,
+      "section": "COL_HEB400",
+      "saf_type": "Column"
+    },
+    {
+      "id": 65,
+      "type": "rs",
+      "start": 69,
+      "end": 71,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 66,
+      "type": "rs",
+      "start": 70,
+      "end": 72,
+      "section": "COL_HEB400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 67,
+      "type": "rs",
+      "start": 73,
+      "end": 74,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 68,
+      "type": "rs",
+      "start": 74,
+      "end": 75,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 69,
+      "type": "rs",
+      "start": 75,
+      "end": 76,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 70,
+      "type": "rs",
+      "start": 76,
+      "end": 77,
+      "section": "RAFTER_IPE500",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 71,
+      "type": "rs",
+      "start": 5,
+      "end": 16,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 72,
+      "type": "rs",
+      "start": 6,
+      "end": 17,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 73,
+      "type": "rs",
+      "start": 7,
+      "end": 18,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 74,
+      "type": "rs",
+      "start": 8,
+      "end": 19,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 75,
+      "type": "rs",
+      "start": 9,
+      "end": 20,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 76,
+      "type": "rs",
+      "start": 10,
+      "end": 21,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 77,
+      "type": "rs",
+      "start": 11,
+      "end": 22,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 78,
+      "type": "rs",
+      "start": 16,
+      "end": 27,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 79,
+      "type": "rs",
+      "start": 17,
+      "end": 28,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 80,
+      "type": "rs",
+      "start": 18,
+      "end": 29,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 81,
+      "type": "rs",
+      "start": 19,
+      "end": 30,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 82,
+      "type": "rs",
+      "start": 20,
+      "end": 31,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 83,
+      "type": "rs",
+      "start": 21,
+      "end": 32,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 84,
+      "type": "rs",
+      "start": 22,
+      "end": 33,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 85,
+      "type": "rs",
+      "start": 27,
+      "end": 38,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 86,
+      "type": "rs",
+      "start": 28,
+      "end": 39,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 87,
+      "type": "rs",
+      "start": 29,
+      "end": 40,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 88,
+      "type": "rs",
+      "start": 30,
+      "end": 41,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 89,
+      "type": "rs",
+      "start": 31,
+      "end": 42,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 90,
+      "type": "rs",
+      "start": 32,
+      "end": 43,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 91,
+      "type": "rs",
+      "start": 33,
+      "end": 44,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 92,
+      "type": "rs",
+      "start": 38,
+      "end": 49,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 93,
+      "type": "rs",
+      "start": 39,
+      "end": 50,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 94,
+      "type": "rs",
+      "start": 40,
+      "end": 51,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 95,
+      "type": "rs",
+      "start": 41,
+      "end": 52,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 96,
+      "type": "rs",
+      "start": 42,
+      "end": 53,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 97,
+      "type": "rs",
+      "start": 43,
+      "end": 54,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 98,
+      "type": "rs",
+      "start": 44,
+      "end": 55,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 99,
+      "type": "rs",
+      "start": 49,
+      "end": 60,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 100,
+      "type": "rs",
+      "start": 50,
+      "end": 61,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 101,
+      "type": "rs",
+      "start": 51,
+      "end": 62,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 102,
+      "type": "rs",
+      "start": 52,
+      "end": 63,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 103,
+      "type": "rs",
+      "start": 53,
+      "end": 64,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 104,
+      "type": "rs",
+      "start": 54,
+      "end": 65,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 105,
+      "type": "rs",
+      "start": 55,
+      "end": 66,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 106,
+      "type": "rs",
+      "start": 60,
+      "end": 71,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 107,
+      "type": "rs",
+      "start": 61,
+      "end": 72,
+      "section": "CRANE_HEA400",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 108,
+      "type": "rs",
+      "start": 62,
+      "end": 73,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 109,
+      "type": "rs",
+      "start": 63,
+      "end": 74,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 110,
+      "type": "rs",
+      "start": 64,
+      "end": 75,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 111,
+      "type": "rs",
+      "start": 65,
+      "end": 76,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 112,
+      "type": "rs",
+      "start": 66,
+      "end": 77,
+      "section": "LONG_IPE240",
+      "saf_type": "Beam"
+    },
+    {
+      "id": 113,
+      "type": "rs",
+      "start": 7,
+      "end": 19,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 114,
+      "type": "rs",
+      "start": 8,
+      "end": 18,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 115,
+      "type": "rs",
+      "start": 8,
+      "end": 20,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 116,
+      "type": "rs",
+      "start": 9,
+      "end": 19,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 117,
+      "type": "rs",
+      "start": 9,
+      "end": 21,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 118,
+      "type": "rs",
+      "start": 10,
+      "end": 20,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 119,
+      "type": "rs",
+      "start": 10,
+      "end": 22,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 120,
+      "type": "rs",
+      "start": 11,
+      "end": 21,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 121,
+      "type": "rs",
+      "start": 1,
+      "end": 14,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 122,
+      "type": "rs",
+      "start": 3,
+      "end": 12,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 123,
+      "type": "rs",
+      "start": 3,
+      "end": 18,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 124,
+      "type": "rs",
+      "start": 7,
+      "end": 14,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 125,
+      "type": "rs",
+      "start": 2,
+      "end": 15,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 126,
+      "type": "rs",
+      "start": 4,
+      "end": 13,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 127,
+      "type": "rs",
+      "start": 4,
+      "end": 22,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 128,
+      "type": "rs",
+      "start": 11,
+      "end": 15,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 129,
+      "type": "rs",
+      "start": 62,
+      "end": 74,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 130,
+      "type": "rs",
+      "start": 63,
+      "end": 73,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 131,
+      "type": "rs",
+      "start": 63,
+      "end": 75,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 132,
+      "type": "rs",
+      "start": 64,
+      "end": 74,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 133,
+      "type": "rs",
+      "start": 64,
+      "end": 76,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 134,
+      "type": "rs",
+      "start": 65,
+      "end": 75,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 135,
+      "type": "rs",
+      "start": 65,
+      "end": 77,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 136,
+      "type": "rs",
+      "start": 66,
+      "end": 76,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 137,
+      "type": "rs",
+      "start": 56,
+      "end": 69,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 138,
+      "type": "rs",
+      "start": 58,
+      "end": 67,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 139,
+      "type": "rs",
+      "start": 58,
+      "end": 73,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 140,
+      "type": "rs",
+      "start": 62,
+      "end": 69,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 141,
+      "type": "rs",
+      "start": 57,
+      "end": 70,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 142,
+      "type": "rs",
+      "start": 59,
+      "end": 68,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 143,
+      "type": "rs",
+      "start": 59,
+      "end": 77,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    },
+    {
+      "id": 144,
+      "type": "rs",
+      "start": 66,
+      "end": 70,
+      "section": "BRACE_IPE160",
+      "saf_type": "General",
+      "truss": true
+    }
+  ],
+  "supports": [
+    {
+      "node": 1,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 2,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 12,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 13,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 23,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 24,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 34,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 35,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 45,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 46,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 56,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 57,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 67,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 68,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    }
+  ],
+  "load_cases": [
+    {
+      "id": 1,
+      "description": "G1 - Tu trong ket cau thep (S 355)",
+      "action_type": "Permanent",
+      "loads": [
+        {
+          "kind": "dead_load",
+          "z_factor": 1.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "G2+Q_mai - Tinh tai lop mai + hoat tai mai (0.95 kN/m2, EN 1991-1-1)",
+      "action_type": "Variable",
+      "loads": [
+        {
+          "kind": "beam_line_load",
+          "members": [
+            17,
+            18,
+            27,
+            28,
+            37,
+            38,
+            47,
+            48,
+            57,
+            58,
+            19,
+            20,
+            29,
+            30,
+            39,
+            40,
+            49,
+            50,
+            59,
+            60
+          ],
+          "orientation": "PROJECTION",
+          "u_start": 0.0,
+          "load_length": 9.079648,
+          "qz": -7.6
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            7,
+            8,
+            67,
+            68,
+            9,
+            10,
+            69,
+            70
+          ],
+          "orientation": "PROJECTION",
+          "u_start": 0.0,
+          "load_length": 9.079648,
+          "qz": -3.8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "description": "Q_cautruc - Cau truc 10 tan tai nhip giua Y=16..24m (banh xe dung + ham ngang/doc)",
+      "action_type": "Variable",
+      "loads": [
+        {
+          "kind": "beam_point_load",
+          "member": 85,
+          "local": false,
+          "u": 2.4,
+          "fx": 12.0,
+          "fz": -85.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 85,
+          "local": false,
+          "u": 5.6,
+          "fx": 12.0,
+          "fz": -85.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 86,
+          "local": false,
+          "u": 2.4,
+          "fx": 5.0,
+          "fz": -35.0
+        },
+        {
+          "kind": "beam_point_load",
+          "member": 86,
+          "local": false,
+          "u": 5.6,
+          "fx": 5.0,
+          "fz": -35.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            27,
+            38
+          ],
+          "fy": 15.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "description": "W_X - Gio ngang +X (EN 1991-1-4: cot don/hut + mai boc)",
+      "action_type": "Variable",
+      "loads": [
+        {
+          "kind": "beam_line_load",
+          "members": [
+            11,
+            21,
+            31,
+            41,
+            51
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 6.5,
+          "qx": 5.6
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            12,
+            22,
+            32,
+            42,
+            52
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 2.5,
+          "qx": 5.6
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            1,
+            61
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 6.5,
+          "qx": 2.8
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            2,
+            62
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 2.5,
+          "qx": 2.8
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            13,
+            23,
+            33,
+            43,
+            53
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 6.5,
+          "qx": 3.5
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            14,
+            24,
+            34,
+            44,
+            54
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 2.5,
+          "qx": 3.5
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            3,
+            63
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 6.5,
+          "qx": 1.75
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            4,
+            64
+          ],
+          "orientation": "GLOBAL",
+          "u_start": 0.0,
+          "load_length": 2.5,
+          "qx": 1.75
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            17,
+            18,
+            27,
+            28,
+            37,
+            38,
+            47,
+            48,
+            57,
+            58
+          ],
+          "orientation": "PROJECTION",
+          "u_start": 0.0,
+          "load_length": 9.079648,
+          "qz": 3.2
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            7,
+            8,
+            67,
+            68
+          ],
+          "orientation": "PROJECTION",
+          "u_start": 0.0,
+          "load_length": 9.079648,
+          "qz": 1.6
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            19,
+            20,
+            29,
+            30,
+            39,
+            40,
+            49,
+            50,
+            59,
+            60
+          ],
+          "orientation": "PROJECTION",
+          "u_start": 0.0,
+          "load_length": 9.079648,
+          "qz": 2.4
+        },
+        {
+          "kind": "beam_line_load",
+          "members": [
+            9,
+            10,
+            69,
+            70
+          ],
+          "orientation": "PROJECTION",
+          "u_start": 0.0,
+          "load_length": 9.079648,
+          "qz": 1.2
+        }
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "id": 1,
+      "description": "ULS - 1.35*G1 + 1.50*Q_mai + 1.50*Q_cautruc + 0.90*W_X",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.35
+        },
+        {
+          "lc": 2,
+          "group": "INCLUSIVE",
+          "factor": 1.5
+        },
+        {
+          "lc": 3,
+          "group": "INCLUSIVE",
+          "factor": 1.5
+        },
+        {
+          "lc": 4,
+          "group": "INCLUSIVE",
+          "factor": 0.9
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "SLS - 1.00*G1 + 1.00*Q_mai + 1.00*Q_cautruc + 0.60*W_X",
+      "items": [
+        {
+          "lc": 1,
+          "group": "PERMANENT",
+          "factor": 1.0
+        },
+        {
+          "lc": 2,
+          "group": "INCLUSIVE",
+          "factor": 1.0
+        },
+        {
+          "lc": 3,
+          "group": "INCLUSIVE",
+          "factor": 1.0
+        },
+        {
+          "lc": 4,
+          "group": "INCLUSIVE",
+          "factor": 0.6
+        }
+      ]
+    }
+  ]
+}

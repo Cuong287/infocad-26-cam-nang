@@ -1,0 +1,1535 @@
+{
+  "schema_version": 1,
+  "name": "Cau_Bo_Hanh_Day_Vang_72m",
+  "description": "Cau bo hanh day vang 72m (52m + 20m), thap chu A nghieng 24m, cap du ung luc, S 355",
+  "units": "m",
+  "z_axis": "up",
+  "materials": {
+    "S355": {
+      "name": "S 355",
+      "linear_elastic": true
+    }
+  },
+  "sections": {
+    "backstay": {
+      "kind": "generic",
+      "material": "S355",
+      "description": "Cable D110",
+      "A": 0.0095033,
+      "Ix": 1.43738e-05,
+      "Iy": 7.1869e-06,
+      "Iz": 7.1869e-06,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "TENSION"
+    },
+    "cross_beam": {
+      "kind": "steel",
+      "material": "S355",
+      "description": "IPE 300",
+      "profile": "IPE 300"
+    },
+    "deck_bracing": {
+      "kind": "steel",
+      "material": "S355",
+      "description": "CHS 114.3x5",
+      "profile": "RO 114.3x5.0"
+    },
+    "main_girder": {
+      "kind": "generic",
+      "material": "S355",
+      "description": "Box 600x400",
+      "A": 0.036,
+      "Ix": 0.0021,
+      "Iy": 0.00205,
+      "Iz": 0.00105,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "STANDARD"
+    },
+    "pylon": {
+      "kind": "generic",
+      "material": "S355",
+      "description": "Box 900x700",
+      "A": 0.078,
+      "Ix": 0.0115,
+      "Iy": 0.0098,
+      "Iz": 0.0064,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "STANDARD"
+    },
+    "pylon_tie": {
+      "kind": "steel",
+      "material": "S355",
+      "description": "HE 300 B",
+      "profile": "HEB 300"
+    },
+    "stay_cable": {
+      "kind": "generic",
+      "material": "S355",
+      "description": "Cable D75",
+      "A": 0.0044179,
+      "Ix": 3.1063e-06,
+      "Iy": 1.5532e-06,
+      "Iz": 1.5532e-06,
+      "Iyz": 0.0,
+      "longitudinal_bearing": "TENSION"
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "x": -20.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 2,
+      "x": -16.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 3,
+      "x": -12.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 4,
+      "x": -8.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 5,
+      "x": -4.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 6,
+      "x": 0.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 7,
+      "x": 4.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 8,
+      "x": 8.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 9,
+      "x": 12.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 10,
+      "x": 16.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 11,
+      "x": 20.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 12,
+      "x": 24.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 13,
+      "x": 28.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 14,
+      "x": 32.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 15,
+      "x": 36.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 16,
+      "x": 40.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 17,
+      "x": 44.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 18,
+      "x": 48.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 19,
+      "x": 52.0,
+      "y": -2.0,
+      "z": 0.0
+    },
+    {
+      "id": 20,
+      "x": -20.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 21,
+      "x": -16.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 22,
+      "x": -12.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 23,
+      "x": -8.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 24,
+      "x": -4.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 25,
+      "x": 0.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 26,
+      "x": 4.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 27,
+      "x": 8.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 28,
+      "x": 12.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 29,
+      "x": 16.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 30,
+      "x": 20.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 31,
+      "x": 24.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 32,
+      "x": 28.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 33,
+      "x": 32.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 34,
+      "x": 36.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 35,
+      "x": 40.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 36,
+      "x": 44.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 37,
+      "x": 48.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 38,
+      "x": 52.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    {
+      "id": 39,
+      "x": 0.0,
+      "y": -2.6,
+      "z": 0.0
+    },
+    {
+      "id": 40,
+      "x": 0.0,
+      "y": 2.6,
+      "z": 0.0
+    },
+    {
+      "id": 41,
+      "x": -2.0,
+      "y": -1.3,
+      "z": 12.0
+    },
+    {
+      "id": 42,
+      "x": -2.0,
+      "y": 1.3,
+      "z": 12.0
+    },
+    {
+      "id": 43,
+      "x": -3.0,
+      "y": -0.65,
+      "z": 18.0
+    },
+    {
+      "id": 44,
+      "x": -3.0,
+      "y": 0.65,
+      "z": 18.0
+    },
+    {
+      "id": 45,
+      "x": -3.5,
+      "y": -0.325,
+      "z": 21.0
+    },
+    {
+      "id": 46,
+      "x": -3.5,
+      "y": 0.325,
+      "z": 21.0
+    },
+    {
+      "id": 47,
+      "x": -4.0,
+      "y": 0.0,
+      "z": 24.0
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "type": "rs",
+      "start": 1,
+      "end": 2,
+      "section": "main_girder"
+    },
+    {
+      "id": 2,
+      "type": "rs",
+      "start": 2,
+      "end": 3,
+      "section": "main_girder"
+    },
+    {
+      "id": 3,
+      "type": "rs",
+      "start": 3,
+      "end": 4,
+      "section": "main_girder"
+    },
+    {
+      "id": 4,
+      "type": "rs",
+      "start": 4,
+      "end": 5,
+      "section": "main_girder"
+    },
+    {
+      "id": 5,
+      "type": "rs",
+      "start": 5,
+      "end": 6,
+      "section": "main_girder"
+    },
+    {
+      "id": 6,
+      "type": "rs",
+      "start": 6,
+      "end": 7,
+      "section": "main_girder"
+    },
+    {
+      "id": 7,
+      "type": "rs",
+      "start": 7,
+      "end": 8,
+      "section": "main_girder"
+    },
+    {
+      "id": 8,
+      "type": "rs",
+      "start": 8,
+      "end": 9,
+      "section": "main_girder"
+    },
+    {
+      "id": 9,
+      "type": "rs",
+      "start": 9,
+      "end": 10,
+      "section": "main_girder"
+    },
+    {
+      "id": 10,
+      "type": "rs",
+      "start": 10,
+      "end": 11,
+      "section": "main_girder"
+    },
+    {
+      "id": 11,
+      "type": "rs",
+      "start": 11,
+      "end": 12,
+      "section": "main_girder"
+    },
+    {
+      "id": 12,
+      "type": "rs",
+      "start": 12,
+      "end": 13,
+      "section": "main_girder"
+    },
+    {
+      "id": 13,
+      "type": "rs",
+      "start": 13,
+      "end": 14,
+      "section": "main_girder"
+    },
+    {
+      "id": 14,
+      "type": "rs",
+      "start": 14,
+      "end": 15,
+      "section": "main_girder"
+    },
+    {
+      "id": 15,
+      "type": "rs",
+      "start": 15,
+      "end": 16,
+      "section": "main_girder"
+    },
+    {
+      "id": 16,
+      "type": "rs",
+      "start": 16,
+      "end": 17,
+      "section": "main_girder"
+    },
+    {
+      "id": 17,
+      "type": "rs",
+      "start": 17,
+      "end": 18,
+      "section": "main_girder"
+    },
+    {
+      "id": 18,
+      "type": "rs",
+      "start": 18,
+      "end": 19,
+      "section": "main_girder"
+    },
+    {
+      "id": 19,
+      "type": "rs",
+      "start": 20,
+      "end": 21,
+      "section": "main_girder"
+    },
+    {
+      "id": 20,
+      "type": "rs",
+      "start": 21,
+      "end": 22,
+      "section": "main_girder"
+    },
+    {
+      "id": 21,
+      "type": "rs",
+      "start": 22,
+      "end": 23,
+      "section": "main_girder"
+    },
+    {
+      "id": 22,
+      "type": "rs",
+      "start": 23,
+      "end": 24,
+      "section": "main_girder"
+    },
+    {
+      "id": 23,
+      "type": "rs",
+      "start": 24,
+      "end": 25,
+      "section": "main_girder"
+    },
+    {
+      "id": 24,
+      "type": "rs",
+      "start": 25,
+      "end": 26,
+      "section": "main_girder"
+    },
+    {
+      "id": 25,
+      "type": "rs",
+      "start": 26,
+      "end": 27,
+      "section": "main_girder"
+    },
+    {
+      "id": 26,
+      "type": "rs",
+      "start": 27,
+      "end": 28,
+      "section": "main_girder"
+    },
+    {
+      "id": 27,
+      "type": "rs",
+      "start": 28,
+      "end": 29,
+      "section": "main_girder"
+    },
+    {
+      "id": 28,
+      "type": "rs",
+      "start": 29,
+      "end": 30,
+      "section": "main_girder"
+    },
+    {
+      "id": 29,
+      "type": "rs",
+      "start": 30,
+      "end": 31,
+      "section": "main_girder"
+    },
+    {
+      "id": 30,
+      "type": "rs",
+      "start": 31,
+      "end": 32,
+      "section": "main_girder"
+    },
+    {
+      "id": 31,
+      "type": "rs",
+      "start": 32,
+      "end": 33,
+      "section": "main_girder"
+    },
+    {
+      "id": 32,
+      "type": "rs",
+      "start": 33,
+      "end": 34,
+      "section": "main_girder"
+    },
+    {
+      "id": 33,
+      "type": "rs",
+      "start": 34,
+      "end": 35,
+      "section": "main_girder"
+    },
+    {
+      "id": 34,
+      "type": "rs",
+      "start": 35,
+      "end": 36,
+      "section": "main_girder"
+    },
+    {
+      "id": 35,
+      "type": "rs",
+      "start": 36,
+      "end": 37,
+      "section": "main_girder"
+    },
+    {
+      "id": 36,
+      "type": "rs",
+      "start": 37,
+      "end": 38,
+      "section": "main_girder"
+    },
+    {
+      "id": 37,
+      "type": "rs",
+      "start": 1,
+      "end": 20,
+      "section": "cross_beam"
+    },
+    {
+      "id": 38,
+      "type": "rs",
+      "start": 2,
+      "end": 21,
+      "section": "cross_beam"
+    },
+    {
+      "id": 39,
+      "type": "rs",
+      "start": 3,
+      "end": 22,
+      "section": "cross_beam"
+    },
+    {
+      "id": 40,
+      "type": "rs",
+      "start": 4,
+      "end": 23,
+      "section": "cross_beam"
+    },
+    {
+      "id": 41,
+      "type": "rs",
+      "start": 5,
+      "end": 24,
+      "section": "cross_beam"
+    },
+    {
+      "id": 42,
+      "type": "rs",
+      "start": 6,
+      "end": 25,
+      "section": "cross_beam"
+    },
+    {
+      "id": 43,
+      "type": "rs",
+      "start": 7,
+      "end": 26,
+      "section": "cross_beam"
+    },
+    {
+      "id": 44,
+      "type": "rs",
+      "start": 8,
+      "end": 27,
+      "section": "cross_beam"
+    },
+    {
+      "id": 45,
+      "type": "rs",
+      "start": 9,
+      "end": 28,
+      "section": "cross_beam"
+    },
+    {
+      "id": 46,
+      "type": "rs",
+      "start": 10,
+      "end": 29,
+      "section": "cross_beam"
+    },
+    {
+      "id": 47,
+      "type": "rs",
+      "start": 11,
+      "end": 30,
+      "section": "cross_beam"
+    },
+    {
+      "id": 48,
+      "type": "rs",
+      "start": 12,
+      "end": 31,
+      "section": "cross_beam"
+    },
+    {
+      "id": 49,
+      "type": "rs",
+      "start": 13,
+      "end": 32,
+      "section": "cross_beam"
+    },
+    {
+      "id": 50,
+      "type": "rs",
+      "start": 14,
+      "end": 33,
+      "section": "cross_beam"
+    },
+    {
+      "id": 51,
+      "type": "rs",
+      "start": 15,
+      "end": 34,
+      "section": "cross_beam"
+    },
+    {
+      "id": 52,
+      "type": "rs",
+      "start": 16,
+      "end": 35,
+      "section": "cross_beam"
+    },
+    {
+      "id": 53,
+      "type": "rs",
+      "start": 17,
+      "end": 36,
+      "section": "cross_beam"
+    },
+    {
+      "id": 54,
+      "type": "rs",
+      "start": 18,
+      "end": 37,
+      "section": "cross_beam"
+    },
+    {
+      "id": 55,
+      "type": "rs",
+      "start": 19,
+      "end": 38,
+      "section": "cross_beam"
+    },
+    {
+      "id": 56,
+      "type": "rs",
+      "start": 1,
+      "end": 21,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 57,
+      "type": "rs",
+      "start": 20,
+      "end": 2,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 58,
+      "type": "rs",
+      "start": 2,
+      "end": 22,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 59,
+      "type": "rs",
+      "start": 21,
+      "end": 3,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 60,
+      "type": "rs",
+      "start": 3,
+      "end": 23,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 61,
+      "type": "rs",
+      "start": 22,
+      "end": 4,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 62,
+      "type": "rs",
+      "start": 4,
+      "end": 24,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 63,
+      "type": "rs",
+      "start": 23,
+      "end": 5,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 64,
+      "type": "rs",
+      "start": 5,
+      "end": 25,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 65,
+      "type": "rs",
+      "start": 24,
+      "end": 6,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 66,
+      "type": "rs",
+      "start": 6,
+      "end": 26,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 67,
+      "type": "rs",
+      "start": 25,
+      "end": 7,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 68,
+      "type": "rs",
+      "start": 7,
+      "end": 27,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 69,
+      "type": "rs",
+      "start": 26,
+      "end": 8,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 70,
+      "type": "rs",
+      "start": 8,
+      "end": 28,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 71,
+      "type": "rs",
+      "start": 27,
+      "end": 9,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 72,
+      "type": "rs",
+      "start": 9,
+      "end": 29,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 73,
+      "type": "rs",
+      "start": 28,
+      "end": 10,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 74,
+      "type": "rs",
+      "start": 10,
+      "end": 30,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 75,
+      "type": "rs",
+      "start": 29,
+      "end": 11,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 76,
+      "type": "rs",
+      "start": 11,
+      "end": 31,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 77,
+      "type": "rs",
+      "start": 30,
+      "end": 12,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 78,
+      "type": "rs",
+      "start": 12,
+      "end": 32,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 79,
+      "type": "rs",
+      "start": 31,
+      "end": 13,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 80,
+      "type": "rs",
+      "start": 13,
+      "end": 33,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 81,
+      "type": "rs",
+      "start": 32,
+      "end": 14,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 82,
+      "type": "rs",
+      "start": 14,
+      "end": 34,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 83,
+      "type": "rs",
+      "start": 33,
+      "end": 15,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 84,
+      "type": "rs",
+      "start": 15,
+      "end": 35,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 85,
+      "type": "rs",
+      "start": 34,
+      "end": 16,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 86,
+      "type": "rs",
+      "start": 16,
+      "end": 36,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 87,
+      "type": "rs",
+      "start": 35,
+      "end": 17,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 88,
+      "type": "rs",
+      "start": 17,
+      "end": 37,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 89,
+      "type": "rs",
+      "start": 36,
+      "end": 18,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 90,
+      "type": "rs",
+      "start": 18,
+      "end": 38,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 91,
+      "type": "rs",
+      "start": 37,
+      "end": 19,
+      "section": "deck_bracing",
+      "truss": true
+    },
+    {
+      "id": 92,
+      "type": "rs",
+      "start": 39,
+      "end": 41,
+      "section": "pylon"
+    },
+    {
+      "id": 93,
+      "type": "rs",
+      "start": 41,
+      "end": 43,
+      "section": "pylon"
+    },
+    {
+      "id": 94,
+      "type": "rs",
+      "start": 43,
+      "end": 45,
+      "section": "pylon"
+    },
+    {
+      "id": 95,
+      "type": "rs",
+      "start": 45,
+      "end": 47,
+      "section": "pylon"
+    },
+    {
+      "id": 96,
+      "type": "rs",
+      "start": 40,
+      "end": 42,
+      "section": "pylon"
+    },
+    {
+      "id": 97,
+      "type": "rs",
+      "start": 42,
+      "end": 44,
+      "section": "pylon"
+    },
+    {
+      "id": 98,
+      "type": "rs",
+      "start": 44,
+      "end": 46,
+      "section": "pylon"
+    },
+    {
+      "id": 99,
+      "type": "rs",
+      "start": 46,
+      "end": 47,
+      "section": "pylon"
+    },
+    {
+      "id": 100,
+      "type": "rs",
+      "start": 41,
+      "end": 42,
+      "section": "pylon_tie"
+    },
+    {
+      "id": 101,
+      "type": "rs",
+      "start": 43,
+      "end": 44,
+      "section": "pylon_tie"
+    },
+    {
+      "id": 102,
+      "type": "seil",
+      "start": 9,
+      "end": 43,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 103,
+      "type": "seil",
+      "start": 28,
+      "end": 44,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 104,
+      "type": "seil",
+      "start": 12,
+      "end": 45,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 105,
+      "type": "seil",
+      "start": 31,
+      "end": 46,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 106,
+      "type": "seil",
+      "start": 15,
+      "end": 47,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 107,
+      "type": "seil",
+      "start": 34,
+      "end": 47,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 108,
+      "type": "seil",
+      "start": 17,
+      "end": 47,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 109,
+      "type": "seil",
+      "start": 36,
+      "end": 47,
+      "section": "stay_cable",
+      "prestress": 250.0
+    },
+    {
+      "id": 110,
+      "type": "seil",
+      "start": 3,
+      "end": 45,
+      "section": "backstay",
+      "prestress": 450.0
+    },
+    {
+      "id": 111,
+      "type": "seil",
+      "start": 22,
+      "end": 46,
+      "section": "backstay",
+      "prestress": 450.0
+    },
+    {
+      "id": 112,
+      "type": "seil",
+      "start": 1,
+      "end": 47,
+      "section": "backstay",
+      "prestress": 450.0
+    },
+    {
+      "id": 113,
+      "type": "seil",
+      "start": 20,
+      "end": 47,
+      "section": "backstay",
+      "prestress": 450.0
+    }
+  ],
+  "supports": [
+    {
+      "node": 39,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 40,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "fixed",
+      "ry": "fixed",
+      "rz": "fixed"
+    },
+    {
+      "node": 1,
+      "ux": "fixed",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "free",
+      "ry": "free",
+      "rz": "free"
+    },
+    {
+      "node": 20,
+      "ux": "fixed",
+      "uy": "free",
+      "uz": "fixed",
+      "rx": "free",
+      "ry": "free",
+      "rz": "free"
+    },
+    {
+      "node": 6,
+      "ux": "free",
+      "uy": "free",
+      "uz": "fixed",
+      "rx": "free",
+      "ry": "free",
+      "rz": "free"
+    },
+    {
+      "node": 25,
+      "ux": "free",
+      "uy": "free",
+      "uz": "fixed",
+      "rx": "free",
+      "ry": "free",
+      "rz": "free"
+    },
+    {
+      "node": 19,
+      "ux": "free",
+      "uy": "fixed",
+      "uz": "fixed",
+      "rx": "free",
+      "ry": "free",
+      "rz": "free"
+    },
+    {
+      "node": 38,
+      "ux": "free",
+      "uy": "free",
+      "uz": "fixed",
+      "rx": "free",
+      "ry": "free",
+      "rz": "free"
+    }
+  ],
+  "load_cases": [
+    {
+      "id": 1,
+      "description": "LC1 - Dead load (SW + SDL 2.5 kN/m2)",
+      "loads": [
+        {
+          "kind": "dead_load",
+          "z_factor": 1.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            1,
+            19,
+            20,
+            38
+          ],
+          "fz": -10.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "fz": -20.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "LC2 - Dead + Full Main-Span Live (5.0 kN/m2)",
+      "loads": [
+        {
+          "kind": "dead_load",
+          "z_factor": 1.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            1,
+            20
+          ],
+          "fz": -10.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            2,
+            3,
+            4,
+            5,
+            21,
+            22,
+            23,
+            24
+          ],
+          "fz": -20.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            6,
+            25
+          ],
+          "fz": -40.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "fz": -60.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            19,
+            38
+          ],
+          "fz": -30.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "description": "LC3 - Dead + South Eccentric Live + Wind +Y",
+      "loads": [
+        {
+          "kind": "dead_load",
+          "z_factor": 1.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            1
+          ],
+          "fy": 3.6,
+          "fz": -10.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "fy": 7.2,
+          "fz": -20.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            6
+          ],
+          "fy": 7.2,
+          "fz": -40.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "fy": 7.2,
+          "fz": -60.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            19
+          ],
+          "fy": 3.6,
+          "fz": -30.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            20,
+            38
+          ],
+          "fz": -10.0
+        },
+        {
+          "kind": "nodal_load",
+          "nodes": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "fz": -20.0
+        }
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "id": 1,
+      "description": "ULS Full Main-Span Live",
+      "items": [
+        {
+          "lc": 2,
+          "group": "PERMANENT",
+          "factor": 1.35
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "ULS Eccentric Live + Wind +Y",
+      "items": [
+        {
+          "lc": 3,
+          "group": "PERMANENT",
+          "factor": 1.35
+        }
+      ]
+    }
+  ]
+}
