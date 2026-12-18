@@ -524,6 +524,121 @@ code {
   font-family: var(--font-mono); font-size: 0.88em;
 }
 .flow-svg { width: 100%; max-width: 960px; height: auto; display: block; margin: 10px auto; }
+
+/* Interactive Split-Screen Code & 3D Model Studio */
+.studio-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--shadow), var(--surface-highlight);
+}
+.studio-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 12px;
+}
+.studio-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.studio-preset-btn {
+  border: 1px solid var(--line); background: var(--sunk); color: var(--ink);
+  border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body); transition: all 0.15s var(--ease);
+}
+.studio-preset-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.studio-preset-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.studio-grid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px; align-items: stretch;
+}
+@media (max-width: 980px) { .studio-grid { grid-template-columns: minmax(0, 1fr); } }
+.studio-pane {
+  display: flex; flex-direction: column; min-width: 0;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  background: var(--surface-2);
+}
+.studio-pane-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 700; color: var(--ink); flex-wrap: wrap;
+}
+.studio-pane-hdr .hdr-badge {
+  font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent-ink); font-weight: 700;
+}
+.studio-hdr-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.studio-mini-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 6px; padding: 3px 8px; font-size: 11.5px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body); transition: all 0.14s;
+}
+.studio-mini-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.studio-mini-btn.run { background: var(--accent); color: #fff; border-color: var(--accent); }
+.studio-mini-btn.run:hover { background: var(--accent-hover); color: #fff; }
+.studio-mini-btn.active { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
+.studio-editor {
+  width: 100%; min-height: 365px; flex: 1; resize: vertical;
+  border: none; outline: none; padding: 12px 14px;
+  background: var(--code-bg); color: var(--code-text);
+  font-family: var(--font-mono); font-size: 12.4px; line-height: 1.52;
+  tab-size: 2; white-space: pre; overflow: auto;
+}
+.studio-guide {
+  border-top: 1px solid var(--line); background: var(--surface);
+  padding: 10px 12px; font-size: 12.2px; color: var(--muted);
+}
+.studio-guide-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 6px; flex-wrap: wrap;
+}
+.studio-guide-top strong { color: var(--ink); font-size: 12.5px; }
+.studio-snippets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+.studio-snip-btn {
+  border: 1px dashed var(--border-strong); background: var(--sunk); color: var(--ink);
+  border-radius: 6px; padding: 3px 8px; font-size: 11.2px; font-weight: 600; cursor: pointer;
+  font-family: var(--font-mono); transition: all 0.14s;
+}
+.studio-snip-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); border-style: solid; }
+.studio-guide-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px;
+  margin: 0; padding: 0; list-style: none; font-size: 11.8px; line-height: 1.45;
+}
+@media (max-width: 640px) { .studio-guide-list { grid-template-columns: minmax(0, 1fr); } }
+.studio-guide-list code { font-size: 11px; color: var(--accent-ink); }
+.studio-status {
+  padding: 6px 12px; font-size: 11.8px; font-family: var(--font-mono);
+  border-top: 1px solid var(--line); background: var(--sunk); color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.studio-status.err { background: var(--err-bg); color: var(--err-fg); }
+.studio-status.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.studio-canvas-wrap {
+  position: relative; flex: 1; min-height: 430px;
+  background: radial-gradient(circle at 50% 35%, #16213A 0%, #0B1120 100%);
+  cursor: grab; user-select: none; overflow: hidden;
+}
+.studio-canvas-wrap:active { cursor: grabbing; }
+.studio-canvas { width: 100%; height: 100%; display: block; min-height: 430px; }
+.studio-canvas-hud {
+  position: absolute; left: 10px; bottom: 10px; pointer-events: none;
+  background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #E2E8F0; border-radius: 7px; padding: 5px 9px; font-size: 11px;
+  font-family: var(--font-mono); backdrop-filter: blur(4px);
+}
+.studio-legend {
+  position: absolute; right: 10px; top: 10px; pointer-events: none;
+  background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #E2E8F0; border-radius: 7px; padding: 6px 9px; font-size: 10.8px;
+  display: flex; flex-direction: column; gap: 3px; backdrop-filter: blur(4px);
+}
+.studio-leg-row { display: flex; align-items: center; gap: 6px; }
+.studio-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.studio-layers {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 7px 12px; background: var(--surface); border-top: 1px solid var(--line);
+  font-size: 11.8px;
+}
+.studio-layers label {
+  display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  color: var(--ink); font-weight: 600; padding: 2px 7px; border-radius: 6px;
+  background: var(--sunk); border: 1px solid var(--line);
+}
+
 @media (max-width: 900px) {
   .topbar { padding: 0 12px; gap: 8px; }
   .topbar-brand-mob { display: inline-flex; }
@@ -594,7 +709,7 @@ code {
         <nav class="topbar-tabs" aria-label="Chuyên mục chính">
           <button type="button" class="top-tab active" data-tab="tab-overview">Tổng quan</button>
           <button type="button" class="top-tab" data-tab="tab-slab">Sàn BTCT</button>
-          <button type="button" class="top-tab" data-tab="tab-code">Tự Code Python</button>
+          <button type="button" class="top-tab" data-tab="tab-code">Tự Code &amp; 3D Studio</button>
           <button type="button" class="top-tab" data-tab="tab-mcp">22 Tools MCP</button>
           <button type="button" class="top-tab" data-tab="tab-gallery">Ảnh 3D &amp; Contour</button>
         </nav>
@@ -836,11 +951,103 @@ code {
       </div>
 
       <div class="anchor-pills">
-        <a class="anchor-pill" href="#code-gen">Trình sinh code trực tiếp</a>
+        <a class="anchor-pill" href="#code-studio">Studio Code + 3D Trực Tiếp</a>
+        <a class="anchor-pill" href="#code-gen">Trình sinh code nhanh</a>
         <a class="anchor-pill" href="#code-b1">Bài 1: Thuần Python</a>
         <a class="anchor-pill" href="#code-b2">Bài 2: Sàn phẳng 3×3</a>
         <a class="anchor-pill" href="#code-b3">Bài 3: Khung + Sàn 3D</a>
         <a class="anchor-pill" href="#code-b4">Bài 4: Giải &amp; Vẽ Contour</a>
+      </div>
+
+      <!-- INTERACTIVE 2-PANE CODE + LIVE 3D STUDIO -->
+      <div class="studio-card" id="code-studio">
+        <div class="studio-toolbar">
+          <div>
+            <h3 style="margin:0 0 3px">Studio Tự Code &amp; Xem Mô Hình 3D Trực Tiếp</h3>
+            <p style="margin:0;font-size:12.8px;color:var(--muted)">Ô 1 viết code cấu hình Python (<code>slab_cfg</code> hoặc <code>spec</code> 3D) kèm hướng dẫn chèn nhanh — Ô 2 hiển thị mô hình 3D xoay/zoom/pan tức thì.</p>
+          </div>
+          <div class="studio-presets" id="studioPresets">
+            <button type="button" class="studio-preset-btn active" data-preset="slab3x3">1. Sàn phẳng 3×3</button>
+            <button type="button" class="studio-preset-btn" data-preset="eu01a">2. EU01A Lõi + Dầm chuyển</button>
+            <button type="button" class="studio-preset-btn" data-preset="eu01b">3. EU01B Móng KPP</button>
+            <button type="button" class="studio-preset-btn" data-preset="frame3d">4. Khung BTCT 3 tầng</button>
+            <button type="button" class="studio-preset-btn" data-preset="truss3d">5. Dàn thép 3D</button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- PANE 1: CODE EDITOR + GUIDE -->
+          <div class="studio-pane">
+            <div class="studio-pane-hdr">
+              <span><span class="hdr-badge">Ô 1</span> Viết Code Python / Spec &amp; Hướng dẫn</span>
+              <div class="studio-hdr-actions">
+                <button type="button" class="studio-mini-btn run" id="studioRunBtn" title="Ctrl + Enter">▶ Chạy &amp; Vẽ 3D</button>
+                <button type="button" class="studio-mini-btn" id="studioCopyBtn">Sao chép</button>
+                <button type="button" class="studio-mini-btn" id="studioDlBtn">Tải .py</button>
+              </div>
+            </div>
+            <textarea id="studioCode" class="studio-editor" spellcheck="false" aria-label="Ô viết code mô hình 3D InfoCAD"></textarea>
+            <div class="studio-status ok" id="studioStatus">Sẵn sàng — sửa thông số rồi bấm Ctrl+Enter hoặc ▶ Chạy &amp; Vẽ 3D.</div>
+            <div class="studio-guide">
+              <div class="studio-guide-top">
+                <strong>Hướng dẫn nhanh &amp; Chèn cấu kiện vào Ô 1:</strong>
+                <span style="font-size:11.2px">Hệ trục <code>z_axis="up"</code> (Z dương lên trên)</span>
+              </div>
+              <div class="studio-snippets">
+                <button type="button" class="studio-snip-btn" data-snip="opening">+ Lỗ mở</button>
+                <button type="button" class="studio-snip-btn" data-snip="drop">+ Mũ cột</button>
+                <button type="button" class="studio-snip-btn" data-snip="wall">+ Vách lõi</button>
+                <button type="button" class="studio-snip-btn" data-snip="transfer">+ Dầm chuyển</button>
+                <button type="button" class="studio-snip-btn" data-snip="pile">+ Cọc KPP</button>
+                <button type="button" class="studio-snip-btn" data-snip="load">+ Tải tập trung</button>
+              </div>
+              <ul class="studio-guide-list">
+                <li><code>grid_x, grid_y</code>: Tọa độ trục [m] (vd <code>[0, 8, 16]</code>)</li>
+                <li><code>openings</code>: Khoét lỗ <code>&#123;"x1", "x2", "y1", "y2"&#125;</code></li>
+                <li><code>drop_panels</code>: Mũ cột dày hơn <code>thickness_m</code></li>
+                <li><code>wall_supports</code>: Tuyến vách cứng <code>(x1,y1)→(x2,y2)</code></li>
+                <li><code>transfer_beams</code>: Dầm chuyển <code>height, width</code></li>
+                <li><code>pile_supports</code>: Cọc KPP <code>kz_mn_m</code> + nền <code>bedding_kz</code></li>
+                <li><code>point_loads</code>: Lực tập trung <code>fz_kn</code> (&lt;0 hướng xuống)</li>
+                <li><code>nodes / members / areas</code>: Dựng khung/dàn 3D tùy ý</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- PANE 2: INTERACTIVE 3D VIEWER -->
+          <div class="studio-pane">
+            <div class="studio-pane-hdr">
+              <span><span class="hdr-badge">Ô 2</span> Mô hình 3D Tương tác</span>
+              <div class="studio-hdr-actions">
+                <button type="button" class="studio-mini-btn active" data-view="iso">3D Iso</button>
+                <button type="button" class="studio-mini-btn" data-view="top">Mặt bằng</button>
+                <button type="button" class="studio-mini-btn" data-view="front">Mặt đứng</button>
+                <button type="button" class="studio-mini-btn" data-view="side">Mặt bên</button>
+                <button type="button" class="studio-mini-btn" id="studioResetCam">Reset</button>
+              </div>
+            </div>
+            <div class="studio-canvas-wrap" id="studioCanvasWrap">
+              <canvas id="studioCanvas" class="studio-canvas"></canvas>
+              <div class="studio-legend">
+                <div class="studio-leg-row"><span class="studio-dot" style="background:#38BDF8"></span>Sàn SH46</div>
+                <div class="studio-leg-row"><span class="studio-dot" style="background:#818CF8"></span>Mũ cột / Drop</div>
+                <div class="studio-leg-row"><span class="studio-dot" style="background:#F59E0B"></span>Dầm / Thanh RS</div>
+                <div class="studio-leg-row"><span class="studio-dot" style="background:#A855F7"></span>Vách lõi</div>
+                <div class="studio-leg-row"><span class="studio-dot" style="background:#10B981"></span>Gối / Cọc KPP</div>
+                <div class="studio-leg-row"><span class="studio-dot" style="background:#EF4444"></span>Tải trọng / Lỗ mở</div>
+              </div>
+              <div class="studio-canvas-hud" id="studioHud">Kéo trái: Xoay 3D • Cuộn: Zoom • Shift+Kéo: Pan</div>
+            </div>
+            <div class="studio-layers">
+              <label><input type="checkbox" id="laySlab" checked> Sàn/Vỏ</label>
+              <label><input type="checkbox" id="layBeams" checked> Dầm/Cột</label>
+              <label><input type="checkbox" id="laySupports" checked> Gối/Vách/Cọc</label>
+              <label><input type="checkbox" id="layLoads" checked> Tải trọng</label>
+              <label><input type="checkbox" id="layNodes"> Nút</label>
+              <span id="studioStats" style="margin-left:auto;font-family:var(--font-mono);font-size:11.2px;color:var(--muted)">—</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="card">
@@ -1956,6 +2163,791 @@ print("BUILD:", res["slab_mesh"], "| EXPRESS VALID:", insp["valid"], "ERRORS:", 
     if (el) { el.addEventListener("input", updatePyCodeGen); el.addEventListener("change", updatePyCodeGen); }
   });
   updatePyCodeGen();
+
+  // =========================================================================
+  // INTERACTIVE 2-PANE CODE + LIVE 3D MODEL STUDIO (tab-code)
+  // =========================================================================
+  const STUDIO_PRESETS = {
+    slab3x3: `# Sàn phẳng BTCT 3x3 nhịp có lỗ mở thang máy + mũ cột (TCVN 5574:2018)
+slab_cfg = {
+  "name": "SanPhang_3x3_LoMo",
+  "grid_x": [0.0, 6.0, 12.0, 18.0],
+  "grid_y": [0.0, 6.0, 12.0, 18.0],
+  "mesh_size_m": 1.5,
+  "thickness_m": 0.22,
+  "concrete": "B25",
+  "openings": [
+    {"x1": 6.0, "x2": 9.0, "y1": 6.0, "y2": 9.0}
+  ],
+  "drop_panels": [
+    {"x1": 4.5, "x2": 7.5, "y1": 10.5, "y2": 13.5, "thickness_m": 0.35},
+    {"x1": 10.5, "x2": 13.5, "y1": 4.5, "y2": 7.5, "thickness_m": 0.35},
+    {"x1": 10.5, "x2": 13.5, "y1": 10.5, "y2": 13.5, "thickness_m": 0.35}
+  ],
+  "beams": {
+    "perimeter": {"height": 0.50, "width": 0.30}
+  },
+  "supports": "grid_columns",
+  "sdl_kn_m2": 2.0,
+  "live_kn_m2": 3.0,
+  "code": "TCVN"
+}`,
+    eu01a: `# EU01A: Sàn phẳng lõi vách + Dầm chuyển (kiểu upbeat Berlin, Eurocode 2)
+slab_cfg = {
+  "name": "EU01A_Upbeat_Berlin_TransferSlab",
+  "grid_x": [0.0, 8.0, 16.0, 24.0, 32.0],
+  "grid_y": [0.0, 8.0, 16.0, 24.0],
+  "mesh_size_m": 2.0,
+  "thickness_m": 0.28,
+  "concrete": "C30/37",
+  "openings": [
+    {"x1": 8.0, "x2": 12.0, "y1": 8.0, "y2": 12.0},
+    {"x1": 20.0, "x2": 24.0, "y1": 12.0, "y2": 16.0}
+  ],
+  "drop_panels": [
+    {"x1": 14.0, "x2": 18.0, "y1": 6.0, "y2": 10.0, "thickness_m": 0.42},
+    {"x1": 14.0, "x2": 18.0, "y1": 14.0, "y2": 18.0, "thickness_m": 0.42}
+  ],
+  "transfer_beams": [
+    {"x1": 0.0, "y1": 8.0, "x2": 8.0, "y2": 8.0, "height": 1.20, "width": 0.60},
+    {"x1": 24.0, "y1": 16.0, "x2": 32.0, "y2": 16.0, "height": 1.20, "width": 0.60}
+  ],
+  "wall_supports": [
+    {"x1": 8.0, "y1": 8.0, "x2": 12.0, "y2": 8.0},
+    {"x1": 12.0, "y1": 8.0, "x2": 12.0, "y2": 12.0},
+    {"x1": 8.0, "y1": 12.0, "x2": 12.0, "y2": 12.0},
+    {"x1": 20.0, "y1": 12.0, "x2": 24.0, "y2": 12.0},
+    {"x1": 20.0, "y1": 12.0, "x2": 20.0, "y2": 16.0},
+    {"x1": 20.0, "y1": 16.0, "x2": 24.0, "y2": 16.0}
+  ],
+  "point_loads": [
+    {"x": 4.0, "y": 8.0, "fz_kn": -1800.0, "lc": 2},
+    {"x": 28.0, "y": 16.0, "fz_kn": -1800.0, "lc": 2}
+  ],
+  "supports": "grid_columns",
+  "code": "EC2",
+  "en1990_610ab": True
+}`,
+    eu01b: `# EU01B: Móng bè-cọc liên hợp KPP (kiểu TaunusTurm Frankfurt, Eurocode 2)
+slab_cfg = {
+  "name": "EU01B_TaunusTurm_KPP_Raft",
+  "grid_x": [0.0, 8.0, 16.0, 24.0, 32.0],
+  "grid_y": [0.0, 8.0, 16.0, 24.0],
+  "mesh_size_m": 2.0,
+  "thickness_m": 1.50,
+  "concrete": "C35/45",
+  "drop_panels": [
+    {"x1": 8.0, "x2": 24.0, "y1": 8.0, "y2": 16.0, "thickness_m": 2.00}
+  ],
+  "bedding_kz_mn_m3": 25.0,
+  "supports": "bedding",
+  "pile_supports": [
+    {"x": 8.0, "y": 8.0, "kz_mn_m": 450.0},
+    {"x": 16.0, "y": 8.0, "kz_mn_m": 450.0},
+    {"x": 24.0, "y": 8.0, "kz_mn_m": 450.0},
+    {"x": 8.0, "y": 12.0, "kz_mn_m": 450.0},
+    {"x": 16.0, "y": 12.0, "kz_mn_m": 450.0},
+    {"x": 24.0, "y": 12.0, "kz_mn_m": 450.0},
+    {"x": 8.0, "y": 16.0, "kz_mn_m": 450.0},
+    {"x": 16.0, "y": 16.0, "kz_mn_m": 450.0},
+    {"x": 24.0, "y": 16.0, "kz_mn_m": 450.0}
+  ],
+  "point_loads": [
+    {"x": 8.0, "y": 8.0, "fz_kn": -6500.0},
+    {"x": 16.0, "y": 8.0, "fz_kn": -9500.0},
+    {"x": 24.0, "y": 8.0, "fz_kn": -6500.0},
+    {"x": 8.0, "y": 16.0, "fz_kn": -6500.0},
+    {"x": 16.0, "y": 16.0, "fz_kn": -9500.0},
+    {"x": 24.0, "y": 16.0, "fz_kn": -6500.0}
+  ],
+  "code": "EC2"
+}`,
+    frame3d: `# Khung nhà BTCT 3 tầng (3x2 nhịp) — tự sinh cột, dầm, sàn 3D
+frame_cfg = {
+  "name": "Khung_BTCT_3Tang_3x2",
+  "grid_x": [0.0, 6.0, 12.0, 18.0],
+  "grid_y": [0.0, 5.0, 10.0],
+  "stories_z": [0.0, 3.9, 7.2, 10.5],
+  "with_slabs": True,
+  "point_loads": [
+    {"x": 0.0, "y": 5.0, "z": 10.5, "fx_kn": 45.0},
+    {"x": 0.0, "y": 5.0, "z": 7.2, "fx_kn": 35.0}
+  ]
+}`,
+    truss3d: `# Cầu dàn thép không gian Warren 4 nhịp (spec 3D thuần nút & thanh)
+spec = {
+  "name": "Cau_Dan_Thep_3D_24m",
+  "nodes": [
+    {"id": 1, "x": 0, "y": 0, "z": 0}, {"id": 2, "x": 6, "y": 0, "z": 0},
+    {"id": 3, "x": 12, "y": 0, "z": 0}, {"id": 4, "x": 18, "y": 0, "z": 0}, {"id": 5, "x": 24, "y": 0, "z": 0},
+    {"id": 6, "x": 0, "y": 5, "z": 0}, {"id": 7, "x": 6, "y": 5, "z": 0},
+    {"id": 8, "x": 12, "y": 5, "z": 0}, {"id": 9, "x": 18, "y": 5, "z": 0}, {"id": 10, "x": 24, "y": 5, "z": 0},
+    {"id": 11, "x": 3, "y": 0, "z": 4.2}, {"id": 12, "x": 9, "y": 0, "z": 4.2},
+    {"id": 13, "x": 15, "y": 0, "z": 4.2}, {"id": 14, "x": 21, "y": 0, "z": 4.2},
+    {"id": 15, "x": 3, "y": 5, "z": 4.2}, {"id": 16, "x": 9, "y": 5, "z": 4.2},
+    {"id": 17, "x": 15, "y": 5, "z": 4.2}, {"id": 18, "x": 21, "y": 5, "z": 4.2}
+  ],
+  "members": [
+    {"start": 1, "end": 2}, {"start": 2, "end": 3}, {"start": 3, "end": 4}, {"start": 4, "end": 5},
+    {"start": 6, "end": 7}, {"start": 7, "end": 8}, {"start": 8, "end": 9}, {"start": 9, "end": 10},
+    {"start": 11, "end": 12}, {"start": 12, "end": 13}, {"start": 13, "end": 14},
+    {"start": 15, "end": 16}, {"start": 16, "end": 17}, {"start": 17, "end": 18},
+    {"start": 1, "end": 6}, {"start": 2, "end": 7}, {"start": 3, "end": 8}, {"start": 4, "end": 9}, {"start": 5, "end": 10},
+    {"start": 11, "end": 15}, {"start": 12, "end": 16}, {"start": 13, "end": 17}, {"start": 14, "end": 18},
+    {"start": 1, "end": 11}, {"start": 11, "end": 2}, {"start": 2, "end": 12}, {"start": 12, "end": 3},
+    {"start": 3, "end": 13}, {"start": 13, "end": 4}, {"start": 4, "end": 14}, {"start": 14, "end": 5},
+    {"start": 6, "end": 15}, {"start": 15, "end": 7}, {"start": 7, "end": 16}, {"start": 16, "end": 8},
+    {"start": 8, "end": 17}, {"start": 17, "end": 9}, {"start": 9, "end": 18}, {"start": 18, "end": 10}
+  ],
+  "areas": [
+    {"nodes": [1, 2, 7, 6]}, {"nodes": [2, 3, 8, 7]},
+    {"nodes": [3, 4, 9, 8]}, {"nodes": [4, 5, 10, 9]}
+  ],
+  "supports": [{"node": 1}, {"node": 5}, {"node": 6}, {"node": 10}],
+  "point_loads": [{"x": 12, "y": 0, "z": 0, "fz_kn": -300}, {"x": 12, "y": 5, "z": 0, "fz_kn": -300}]
+}`
+  };
+
+  function stripPyComments(src) {
+    let out = "", inStr = null, esc = false;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (inStr) {
+        out += ch;
+        if (esc) { esc = false; }
+        else if (ch === "\\") { esc = true; }
+        else if (ch === inStr) { inStr = null; }
+      } else {
+        if (ch === '"' || ch === "'") { inStr = ch; out += ch; }
+        else if (ch === "#") { while (i < src.length && src[i] !== "\n") i++; out += "\n"; }
+        else { out += ch; }
+      }
+    }
+    return out;
+  }
+
+  function parsePythonDict(raw) {
+    const clean = stripPyComments(raw).trim();
+    const sIdx = clean.indexOf("{");
+    const eIdx = clean.lastIndexOf("}");
+    if (sIdx < 0 || eIdx <= sIdx) {
+      throw new Error("Không tìm thấy khối cấu hình { ... } trong code.");
+    }
+    let body = clean.slice(sIdx, eIdx + 1);
+    // Replace single-quoted strings with double-quoted strings safely
+    body = body.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, inner) => '"' + inner.replace(/"/g, '\\"') + '"');
+    // Python keywords -> JSON
+    body = body.replace(/\bTrue\b/g, "true").replace(/\bFalse\b/g, "false").replace(/\bNone\b/g, "null");
+    // Remove trailing commas before ] or }
+    body = body.replace(/,\s*([}\]])/g, "$1");
+    return JSON.parse(body);
+  }
+
+  function dedupSorted(arr) {
+    const sv = arr.map(Number).filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+    const out = [];
+    for (const v of sv) {
+      if (!out.length || Math.abs(v - out[out.length - 1]) > 1e-4) out.push(Math.round(v * 1e4) / 1e4);
+    }
+    return out;
+  }
+
+  function subdivCoords(anchors, mesh) {
+    const pts = [anchors[0]];
+    for (let i = 0; i < anchors.length - 1; i++) {
+      const a = anchors[i], b = anchors[i + 1], sp = b - a;
+      if (sp <= 1e-5) continue;
+      const n = Math.max(1, Math.ceil(sp / mesh - 1e-6));
+      for (let k = 1; k < n; k++) pts.push(Math.round((a + (k * sp) / n) * 1e4) / 1e4);
+      pts.push(Math.round(b * 1e4) / 1e4);
+    }
+    return dedupSorted(pts);
+  }
+
+  function inRect(cx, cy, r) {
+    const x1 = Math.min(+r.x1, +r.x2), x2 = Math.max(+r.x1, +r.x2);
+    const y1 = Math.min(+r.y1, +r.y2), y2 = Math.max(+r.y1, +r.y2);
+    return cx > x1 && cx < x2 && cy > y1 && cy < y2;
+  }
+
+  function compileModel3D(cfg) {
+    const nodes = [];     // {id, x, y, z}
+    const members = [];   // {a, b, kind: 'beam'|'col'|'transfer'|'truss'}
+    const faces = [];     // {pts: [{x,y,z}...], kind: 'slab'|'drop'|'wall'|'bedding'|'patch'}
+    const supports = [];  // {x, y, z, kind: 'col'|'pile'}
+    const loads = [];     // {x, y, z, fx, fy, fz}
+    const openings = [];  // {x1,x2,y1,y2,z}
+
+    // Mode 1: Multi-story 3D Frame (stories_z + grid_x + grid_y)
+    if (Array.isArray(cfg.stories_z) && Array.isArray(cfg.grid_x) && Array.isArray(cfg.grid_y)) {
+      const gx = dedupSorted(cfg.grid_x), gy = dedupSorted(cfg.grid_y), gz = dedupSorted(cfg.stories_z);
+      const map = new Map();
+      let nid = 1;
+      for (let iz = 0; iz < gz.length; iz++) {
+        for (let iy = 0; iy < gy.length; iy++) {
+          for (let ix = 0; ix < gx.length; ix++) {
+            const pt = { id: nid++, x: gx[ix], y: gy[iy], z: gz[iz] };
+            nodes.push(pt);
+            map.set(`${ix},${iy},${iz}`, pt);
+            if (iz === 0) supports.push({ x: pt.x, y: pt.y, z: pt.z, kind: "col" });
+          }
+        }
+      }
+      for (let iz = 0; iz < gz.length; iz++) {
+        for (let iy = 0; iy < gy.length; iy++) {
+          for (let ix = 0; ix < gx.length; ix++) {
+            const p = map.get(`${ix},${iy},${iz}`);
+            if (iz > 0) {
+              if (ix + 1 < gx.length) members.push({ a: p, b: map.get(`${ix + 1},${iy},${iz}`), kind: "beam" });
+              if (iy + 1 < gy.length) members.push({ a: p, b: map.get(`${ix},${iy + 1},${iz}`), kind: "beam" });
+              if (cfg.with_slabs !== false && ix + 1 < gx.length && iy + 1 < gy.length) {
+                faces.push({
+                  pts: [p, map.get(`${ix + 1},${iy},${iz}`), map.get(`${ix + 1},${iy + 1},${iz}`), map.get(`${ix},${iy + 1},${iz}`)],
+                  kind: "slab"
+                });
+              }
+            }
+            if (iz + 1 < gz.length) {
+              members.push({ a: p, b: map.get(`${ix},${iy},${iz + 1}`), kind: "col" });
+            }
+          }
+        }
+      }
+      (cfg.point_loads || []).forEach((pl) => {
+        loads.push({ x: +pl.x || 0, y: +pl.y || 0, z: +pl.z || gz[gz.length - 1], fx: +pl.fx_kn || 0, fy: +pl.fy_kn || 0, fz: +pl.fz_kn || 0 });
+      });
+      return { nodes, members, faces, supports, loads, openings, mode: "frame3d" };
+    }
+
+    // Mode 2: Explicit 3D spec (nodes + members + areas)
+    if (Array.isArray(cfg.nodes)) {
+      const byId = new Map();
+      cfg.nodes.forEach((n, idx) => {
+        const pt = { id: n.id ?? (idx + 1), x: +n.x || 0, y: +n.y || 0, z: +n.z || 0 };
+        nodes.push(pt);
+        byId.set(pt.id, pt);
+      });
+      (cfg.members || []).forEach((m) => {
+        const a = byId.get(m.start), b = byId.get(m.end);
+        if (a && b) members.push({ a, b, kind: m.kind || "truss" });
+      });
+      (cfg.areas || []).forEach((ar) => {
+        const pts = (ar.nodes || []).map((id) => byId.get(id)).filter(Boolean);
+        if (pts.length >= 3) faces.push({ pts, kind: "slab" });
+      });
+      (cfg.supports || []).forEach((s) => {
+        const p = byId.get(s.node);
+        if (p) supports.push({ x: p.x, y: p.y, z: p.z, kind: "col" });
+      });
+      (cfg.point_loads || []).forEach((pl) => {
+        loads.push({ x: +pl.x || 0, y: +pl.y || 0, z: +pl.z || 0, fx: +pl.fx_kn || 0, fy: +pl.fy_kn || 0, fz: +pl.fz_kn || 0 });
+      });
+      return { nodes, members, faces, supports, loads, openings, mode: "spec3d" };
+    }
+
+    // Mode 3: Parametric RC Slab / KPP Raft (slab_cfg)
+    const gx = dedupSorted(cfg.grid_x || [0, 6, 12]);
+    const gy = dedupSorted(cfg.grid_y || [0, 6, 12]);
+    const mesh = Math.max(0.5, +cfg.mesh_size_m || 1.5);
+    const ops = cfg.openings || [];
+    const drops = cfg.drop_panels || [];
+    const tBeams = cfg.transfer_beams || cfg.extra_beams || [];
+    const walls = cfg.wall_supports || [];
+    const piles = cfg.pile_supports || [];
+    const pLoads = cfg.point_loads || [];
+    const patches = cfg.patch_loads || [];
+
+    const ax = [...gx], ay = [...gy];
+    [...ops, ...drops, ...patches].forEach((r) => { ax.push(+r.x1, +r.x2); ay.push(+r.y1, +r.y2); });
+    [...walls, ...tBeams].forEach((s) => { ax.push(+s.x1, +s.x2); ay.push(+s.y1, +s.y2); });
+    [...piles, ...pLoads].forEach((p) => { ax.push(+p.x); ay.push(+p.y); });
+
+    const xs = subdivCoords(dedupSorted(ax), mesh);
+    const ys = subdivCoords(dedupSorted(ay), mesh);
+    const gridNodes = new Map();
+    const used = new Set();
+    const cells = [];
+
+    for (let ix = 0; ix < xs.length - 1; ix++) {
+      const cx = 0.5 * (xs[ix] + xs[ix + 1]);
+      for (let iy = 0; iy < ys.length - 1; iy++) {
+        const cy = 0.5 * (ys[iy] + ys[iy + 1]);
+        if (ops.some((op) => inRect(cx, cy, op))) continue;
+        const isDrop = drops.some((dp) => inRect(cx, cy, dp));
+        cells.push({ ix, iy, isDrop });
+        used.add(`${ix},${iy}`); used.add(`${ix + 1},${iy}`);
+        used.add(`${ix + 1},${iy + 1}`); used.add(`${ix},${iy + 1}`);
+      }
+    }
+    let nid = 1;
+    for (let iy = 0; iy < ys.length; iy++) {
+      for (let ix = 0; ix < xs.length; ix++) {
+        const key = `${ix},${iy}`;
+        if (used.has(key)) {
+          const pt = { id: nid++, x: xs[ix], y: ys[iy], z: 0 };
+          nodes.push(pt);
+          gridNodes.set(key, pt);
+        }
+      }
+    }
+    for (const c of cells) {
+      const p1 = gridNodes.get(`${c.ix},${c.iy}`);
+      const p2 = gridNodes.get(`${c.ix + 1},${c.iy}`);
+      const p3 = gridNodes.get(`${c.ix + 1},${c.iy + 1}`);
+      const p4 = gridNodes.get(`${c.ix},${c.iy + 1}`);
+      faces.push({ pts: [p1, p2, p3, p4], kind: c.isDrop ? "drop" : "slab" });
+      if (c.isDrop) {
+        const dz = -Math.max(0.4, (+cfg.thickness_m || 0.25) * 1.2);
+        const q1 = { x: p1.x, y: p1.y, z: dz }, q2 = { x: p2.x, y: p2.y, z: dz };
+        const q3 = { x: p3.x, y: p3.y, z: dz }, q4 = { x: p4.x, y: p4.y, z: dz };
+        faces.push({ pts: [q1, q2, q3, q4], kind: "drop" });
+      }
+    }
+    ops.forEach((op) => openings.push({ x1: +op.x1, x2: +op.x2, y1: +op.y1, y2: +op.y2, z: 0.02 }));
+    patches.forEach((pt) => {
+      faces.push({
+        pts: [{ x: +pt.x1, y: +pt.y1, z: 0.05 }, { x: +pt.x2, y: +pt.y1, z: 0.05 }, { x: +pt.x2, y: +pt.y2, z: 0.05 }, { x: +pt.x1, y: +pt.y2, z: 0.05 }],
+        kind: "patch"
+      });
+    });
+
+    // Winkler soil bedding plane
+    if (+cfg.bedding_kz_mn_m3 > 0) {
+      const zBed = -Math.max(0.6, (+cfg.thickness_m || 0.5) * 0.6);
+      faces.push({
+        pts: [
+          { x: gx[0] - 0.6, y: gy[0] - 0.6, z: zBed },
+          { x: gx[gx.length - 1] + 0.6, y: gy[0] - 0.6, z: zBed },
+          { x: gx[gx.length - 1] + 0.6, y: gy[gy.length - 1] + 0.6, z: zBed },
+          { x: gx[0] - 0.6, y: gy[gy.length - 1] + 0.6, z: zBed }
+        ],
+        kind: "bedding"
+      });
+    }
+
+    // Perimeter/interior beams
+    const beamsCfg = cfg.beams || {};
+    if (beamsCfg.perimeter) {
+      const b1 = { x: gx[0], y: gy[0], z: 0 }, b2 = { x: gx[gx.length - 1], y: gy[0], z: 0 };
+      const b3 = { x: gx[gx.length - 1], y: gy[gy.length - 1], z: 0 }, b4 = { x: gx[0], y: gy[gy.length - 1], z: 0 };
+      members.push({ a: b1, b: b2, kind: "beam" }, { a: b2, b: b3, kind: "beam" }, { a: b3, b: b4, kind: "beam" }, { a: b4, b: b1, kind: "beam" });
+    }
+    tBeams.forEach((tb) => {
+      members.push({ a: { x: +tb.x1, y: +tb.y1, z: 0 }, b: { x: +tb.x2, y: +tb.y2, z: 0 }, kind: "transfer" });
+    });
+
+    // Wall supports rendered as 3D shear walls dropping downward
+    const wallH = Math.max(2.6, Math.min(4.2, (gx[gx.length - 1] - gx[0]) * 0.14));
+    walls.forEach((w) => {
+      faces.push({
+        pts: [
+          { x: +w.x1, y: +w.y1, z: 0 }, { x: +w.x2, y: +w.y2, z: 0 },
+          { x: +w.x2, y: +w.y2, z: -wallH }, { x: +w.x1, y: +w.y1, z: -wallH }
+        ],
+        kind: "wall"
+      });
+    });
+
+    // Column supports
+    if ((cfg.supports || "grid_columns") === "grid_columns") {
+      for (const x of gx) {
+        for (const y of gy) {
+          if (!ops.some((op) => x > Math.min(+op.x1, +op.x2) + 1e-3 && x < Math.max(+op.x1, +op.x2) - 1e-3 && y > Math.min(+op.y1, +op.y2) + 1e-3 && y < Math.max(+op.y1, +op.y2) - 1e-3)) {
+            supports.push({ x, y, z: 0, kind: "col" });
+            members.push({ a: { x, y, z: 0 }, b: { x, y, z: -wallH * 0.85 }, kind: "col" });
+          }
+        }
+      }
+    }
+    // Pile supports (KPP)
+    const pileLen = Math.max(4.0, (gx[gx.length - 1] - gx[0]) * 0.22);
+    piles.forEach((p) => {
+      supports.push({ x: +p.x, y: +p.y, z: 0, kind: "pile" });
+      members.push({ a: { x: +p.x, y: +p.y, z: 0 }, b: { x: +p.x, y: +p.y, z: -pileLen }, kind: "pile" });
+    });
+    // Point loads
+    pLoads.forEach((pl) => {
+      loads.push({ x: +pl.x || 0, y: +pl.y || 0, z: +pl.z || 0, fx: +pl.fx_kn || 0, fy: +pl.fy_kn || 0, fz: +pl.fz_kn || -500 });
+    });
+
+    return { nodes, members, faces, supports, loads, openings, mode: "slab" };
+  }
+
+  // Interactive 3D Canvas Controller
+  const studioCodeEl = document.getElementById("studioCode");
+  const studioCanvas = document.getElementById("studioCanvas");
+  const studioWrap = document.getElementById("studioCanvasWrap");
+  const studioStatus = document.getElementById("studioStatus");
+  const studioStats = document.getElementById("studioStats");
+
+  if (studioCodeEl && studioCanvas && studioWrap) {
+    const ctx = studioCanvas.getContext("2d");
+    const cam = { az: -0.68, el: 0.56, zoom: 1.0, panX: 0, panY: 0 };
+    let model3D = null;
+    let dragging = false, panMode = false, lastX = 0, lastY = 0;
+
+    function fitBounds(m) {
+      let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity, zmin = Infinity, zmax = -Infinity;
+      const touch = (p) => {
+        if (p.x < xmin) xmin = p.x; if (p.x > xmax) xmax = p.x;
+        if (p.y < ymin) ymin = p.y; if (p.y > ymax) ymax = p.y;
+        if (p.z < zmin) zmin = p.z; if (p.z > zmax) zmax = p.z;
+      };
+      m.nodes.forEach(touch);
+      m.members.forEach((mb) => { touch(mb.a); touch(mb.b); });
+      m.faces.forEach((f) => f.pts.forEach(touch));
+      if (!Number.isFinite(xmin)) { xmin = ymin = zmin = 0; xmax = ymax = zmax = 10; }
+      return {
+        cx: 0.5 * (xmin + xmax), cy: 0.5 * (ymin + ymax), cz: 0.5 * (zmin + zmax),
+        dx: xmax - xmin, dy: ymax - ymin, dz: zmax - zmin,
+        radius: Math.max(2.0, 0.5 * Math.hypot(xmax - xmin, ymax - ymin, zmax - zmin))
+      };
+    }
+
+    function projectPt(p, b, w, h) {
+      const x0 = p.x - b.cx, y0 = p.y - b.cy, z0 = p.z - b.cz;
+      const ca = Math.cos(cam.az), sa = Math.sin(cam.az);
+      const ce = Math.cos(cam.el), se = Math.sin(cam.el);
+      // Rotate around Z (azimuth), then tilt by elevation
+      const xr = x0 * ca - y0 * sa;
+      const yr = x0 * sa + y0 * ca;
+      const yp = yr * se + z0 * ce;
+      const zp = yr * ce - z0 * se; // depth
+      const baseScale = (Math.min(w, h) * 0.42) / b.radius;
+      const persp = 1.0 / (1.0 - zp / (b.radius * 6.5));
+      const sc = baseScale * cam.zoom * Math.max(0.45, Math.min(2.2, persp));
+      return { sx: w * 0.5 + cam.panX + xr * sc, sy: h * 0.52 + cam.panY - yp * sc, depth: zp };
+    }
+
+    function drawStudio3D() {
+      const rect = studioWrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(rect.width), h = Math.round(rect.height);
+      if (studioCanvas.width !== Math.round(w * dpr) || studioCanvas.height !== Math.round(h * dpr)) {
+        studioCanvas.width = Math.round(w * dpr);
+        studioCanvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle engineering grid backdrop
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 36) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 0; gy < h; gy += 36) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+      if (!model3D) return;
+      const b = fitBounds(model3D);
+      const showSlab = document.getElementById("laySlab")?.checked !== false;
+      const showBeams = document.getElementById("layBeams")?.checked !== false;
+      const showSup = document.getElementById("laySupports")?.checked !== false;
+      const showLoads = document.getElementById("layLoads")?.checked !== false;
+      const showNodes = document.getElementById("layNodes")?.checked === true;
+
+      // 1. Painter-sorted faces (bedding, walls, slabs, drop panels, patches)
+      const drawFaces = [];
+      for (const f of model3D.faces) {
+        if ((f.kind === "slab" || f.kind === "drop" || f.kind === "patch") && !showSlab) continue;
+        if ((f.kind === "wall" || f.kind === "bedding") && !showSup) continue;
+        const proj = f.pts.map((p) => projectPt(p, b, w, h));
+        const avgD = proj.reduce((s, q) => s + q.depth, 0) / proj.length;
+        drawFaces.push({ kind: f.kind, proj, depth: avgD });
+      }
+      drawFaces.sort((a, b2) => a.depth - b2.depth);
+
+      for (const df of drawFaces) {
+        ctx.beginPath();
+        df.proj.forEach((q, idx) => (idx === 0 ? ctx.moveTo(q.sx, q.sy) : ctx.lineTo(q.sx, q.sy)));
+        ctx.closePath();
+        if (df.kind === "bedding") {
+          ctx.fillStyle = "rgba(16, 185, 129, 0.14)";
+          ctx.strokeStyle = "rgba(52, 211, 153, 0.55)";
+          ctx.lineWidth = 1.2;
+        } else if (df.kind === "wall") {
+          ctx.fillStyle = "rgba(168, 85, 247, 0.36)";
+          ctx.strokeStyle = "rgba(216, 180, 254, 0.85)";
+          ctx.lineWidth = 1.4;
+        } else if (df.kind === "drop") {
+          ctx.fillStyle = "rgba(129, 140, 248, 0.50)";
+          ctx.strokeStyle = "rgba(199, 210, 254, 0.85)";
+          ctx.lineWidth = 1.0;
+        } else if (df.kind === "patch") {
+          ctx.fillStyle = "rgba(239, 68, 68, 0.25)";
+          ctx.strokeStyle = "rgba(248, 113, 113, 0.85)";
+          ctx.lineWidth = 1.2;
+        } else {
+          ctx.fillStyle = "rgba(56, 189, 248, 0.26)";
+          ctx.strokeStyle = "rgba(125, 211, 252, 0.52)";
+          ctx.lineWidth = 0.85;
+        }
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // 2. Opening outlines (red dashed)
+      if (showSlab && model3D.openings.length) {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "#F87171";
+        ctx.lineWidth = 1.8;
+        for (const op of model3D.openings) {
+          const pts = [
+            { x: op.x1, y: op.y1, z: op.z }, { x: op.x2, y: op.y1, z: op.z },
+            { x: op.x2, y: op.y2, z: op.z }, { x: op.x1, y: op.y2, z: op.z }
+          ].map((p) => projectPt(p, b, w, h));
+          ctx.beginPath();
+          pts.forEach((q, idx) => (idx === 0 ? ctx.moveTo(q.sx, q.sy) : ctx.lineTo(q.sx, q.sy)));
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 3. Members (beams, transfer beams, columns, piles, truss)
+      for (const m of model3D.members) {
+        if (m.kind === "pile" && !showSup) continue;
+        if (m.kind !== "pile" && !showBeams) continue;
+        const p1 = projectPt(m.a, b, w, h), p2 = projectPt(m.b, b, w, h);
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        if (m.kind === "transfer") {
+          ctx.strokeStyle = "#FB923C"; ctx.lineWidth = 4.0;
+        } else if (m.kind === "pile") {
+          ctx.strokeStyle = "#10B981"; ctx.lineWidth = 3.2;
+        } else if (m.kind === "col") {
+          ctx.strokeStyle = "#94A3B8"; ctx.lineWidth = 2.4;
+        } else {
+          ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2.2;
+        }
+        ctx.stroke();
+      }
+
+      // 4. Supports markers
+      if (showSup) {
+        for (const s of model3D.supports) {
+          const p = projectPt(s, b, w, h);
+          ctx.fillStyle = s.kind === "pile" ? "#34D399" : "#22C55E";
+          ctx.beginPath();
+          ctx.moveTo(p.sx, p.sy - 3);
+          ctx.lineTo(p.sx - 5, p.sy + 5);
+          ctx.lineTo(p.sx + 5, p.sy + 5);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // 5. Point loads (3D red arrows + kN label)
+      if (showLoads) {
+        const arrLen = Math.max(1.8, b.radius * 0.24);
+        for (const ld of model3D.loads) {
+          const mag = Math.hypot(ld.fx, ld.fy, ld.fz) || 1;
+          const tail = {
+            x: ld.x - (ld.fx / mag) * arrLen,
+            y: ld.y - (ld.fy / mag) * arrLen,
+            z: ld.z - (ld.fz / mag) * arrLen
+          };
+          const pHead = projectPt(ld, b, w, h), pTail = projectPt(tail, b, w, h);
+          ctx.strokeStyle = "#EF4444"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(pTail.sx, pTail.sy); ctx.lineTo(pHead.sx, pHead.sy); ctx.stroke();
+          // Arrowhead
+          const ang = Math.atan2(pHead.sy - pTail.sy, pHead.sx - pTail.sx);
+          ctx.fillStyle = "#EF4444";
+          ctx.beginPath();
+          ctx.moveTo(pHead.sx, pHead.sy);
+          ctx.lineTo(pHead.sx - 9 * Math.cos(ang - 0.42), pHead.sy - 9 * Math.sin(ang - 0.42));
+          ctx.lineTo(pHead.sx - 9 * Math.cos(ang + 0.42), pHead.sy - 9 * Math.sin(ang + 0.42));
+          ctx.closePath();
+          ctx.fill();
+          ctx.font = "700 10.5px ui-monospace, monospace";
+          ctx.fillStyle = "#FCA5A5";
+          const lbl = ld.fz ? `${Math.round(ld.fz)}kN` : `${Math.round(mag)}kN`;
+          ctx.fillText(lbl, pTail.sx + 4, pTail.sy - 4);
+        }
+      }
+
+      // 6. Optional nodes
+      if (showNodes) {
+        ctx.fillStyle = "#E2E8F0";
+        for (const n of model3D.nodes) {
+          const p = projectPt(n, b, w, h);
+          ctx.fillRect(p.sx - 1.8, p.sy - 1.8, 3.6, 3.6);
+        }
+      }
+
+      // 7. Corner 3D XYZ Triad
+      const ox = 42, oy = h - 48, al = 24;
+      const axes = [
+        { v: [1, 0, 0], c: "#F87171", t: "X" },
+        { v: [0, 1, 0], c: "#34D399", t: "Y" },
+        { v: [0, 0, 1], c: "#60A5FA", t: "Z" }
+      ];
+      const ca = Math.cos(cam.az), sa = Math.sin(cam.az);
+      const ce = Math.cos(cam.el), se = Math.sin(cam.el);
+      axes.forEach((ax) => {
+        const xr = ax.v[0] * ca - ax.v[1] * sa;
+        const yr = ax.v[0] * sa + ax.v[1] * ca;
+        const yp = yr * se + ax.v[2] * ce;
+        const ex = ox + xr * al, ey = oy - yp * al;
+        ctx.strokeStyle = ax.c; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.fillStyle = ax.c; ctx.font = "700 11px ui-monospace, monospace";
+        ctx.fillText(ax.t, ex + 3, ey + 3);
+      });
+    }
+
+    function runStudioCode() {
+      try {
+        const cfg = parsePythonDict(studioCodeEl.value);
+        model3D = compileModel3D(cfg);
+        const b = fitBounds(model3D);
+        studioStatus.className = "studio-status ok";
+        studioStatus.textContent = `✓ Hợp lệ — ${cfg.name || "Model"} | ${model3D.nodes.length} nút, ${model3D.faces.length} mặt, ${model3D.members.length} thanh, ${model3D.supports.length} gối`;
+        if (studioStats) {
+          studioStats.textContent = `${b.dx.toFixed(1)}×${b.dy.toFixed(1)}×${b.dz.toFixed(1)} m`;
+        }
+        drawStudio3D();
+      } catch (err) {
+        studioStatus.className = "studio-status err";
+        studioStatus.textContent = `✗ Lỗi cú pháp: ${err.message}`;
+      }
+    }
+
+    // Presets
+    document.querySelectorAll(".studio-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.getAttribute("data-preset");
+        if (!STUDIO_PRESETS[k]) return;
+        document.querySelectorAll(".studio-preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        studioCodeEl.value = STUDIO_PRESETS[k];
+        cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
+        runStudioCode();
+      });
+    });
+
+    // Quick snippet inserters into Ô 1
+    const SNIPPETS = {
+      opening: ['openings', '{"x1": 2.0, "x2": 5.0, "y1": 2.0, "y2": 5.0}'],
+      drop: ['drop_panels', '{"x1": 5.0, "x2": 7.0, "y1": 5.0, "y2": 7.0, "thickness_m": 0.40}'],
+      wall: ['wall_supports', '{"x1": 6.0, "y1": 6.0, "x2": 9.0, "y2": 6.0}'],
+      transfer: ['transfer_beams', '{"x1": 0.0, "y1": 6.0, "x2": 6.0, "y2": 6.0, "height": 1.10, "width": 0.50}'],
+      pile: ['pile_supports', '{"x": 6.0, "y": 6.0, "kz_mn_m": 450.0}'],
+      load: ['point_loads', '{"x": 3.0, "y": 6.0, "fz_kn": -1200.0, "lc": 2}']
+    };
+    document.querySelectorAll(".studio-snip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pair = SNIPPETS[btn.getAttribute("data-snip")];
+        if (!pair) return;
+        const [key, itemStr] = pair;
+        let txt = studioCodeEl.value;
+        const rx = new RegExp(`("${key}"\\s*:\\s*\\[)`);
+        if (rx.test(txt)) {
+          txt = txt.replace(rx, `$1\n    ${itemStr},`);
+        } else {
+          const lastBrace = txt.lastIndexOf("}");
+          if (lastBrace > 0) {
+            const before = txt.slice(0, lastBrace).replace(/\s*$/, "");
+            const needComma = before.endsWith(",") || before.endsWith("{") ? "" : ",";
+            txt = `${before}${needComma}\n  "${key}": [\n    ${itemStr}\n  ]\n${txt.slice(lastBrace)}`;
+          }
+        }
+        studioCodeEl.value = txt;
+        runStudioCode();
+      });
+    });
+
+    // Run / Copy / Download .py
+    let debounceTimer = null;
+    studioCodeEl.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runStudioCode, 320);
+    });
+    studioCodeEl.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runStudioCode(); }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const s = studioCodeEl.selectionStart, en = studioCodeEl.selectionEnd;
+        studioCodeEl.value = studioCodeEl.value.slice(0, s) + "  " + studioCodeEl.value.slice(en);
+        studioCodeEl.selectionStart = studioCodeEl.selectionEnd = s + 2;
+      }
+    });
+    document.getElementById("studioRunBtn")?.addEventListener("click", runStudioCode);
+    document.getElementById("studioCopyBtn")?.addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(studioCodeEl.value);
+        e.target.textContent = "Đã chép ✓";
+        setTimeout(() => (e.target.textContent = "Sao chép"), 1300);
+      } catch (_) {}
+    });
+    document.getElementById("studioDlBtn")?.addEventListener("click", () => {
+      const pyWrap = `# -*- coding: utf-8 -*-\nimport sys\nsys.path.insert(0, r"A:\\00._Skill\\ZZ. MCP-AI Server")\nfrom aec_agent.apps import infocad, infocad_slab\n\n${studioCodeEl.value}\n\nif "slab_cfg" in globals():\n    out = r"A:\\00._Skill\\ZZ. MCP-AI Server\\docs\\INFOCAD\\03_Outputs_ICX_SAF\\Studio_Model.icx"\n    dr = infocad_slab.build_slab_icx(out, slab_cfg, dry_run=True)\n    res = infocad_slab.build_slab_icx(out, slab_cfg, dry_run=False, confirm=True, overwrite=True, expected_sha256=dr["sha256"])\n    print("BUILT:", res["slab_mesh"], "EXPRESS:", infocad.inspect_icx(out)["error_count"], "errors")\n`;
+      const blob = new Blob([pyWrap], { type: "text/x-python;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "infocad_studio_model.py";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Camera views & layer checkboxes
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = btn.getAttribute("data-view");
+        document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (v === "iso") { cam.az = -0.68; cam.el = 0.56; }
+        else if (v === "top") { cam.az = 0.0; cam.el = 1.56; }
+        else if (v === "front") { cam.az = 0.0; cam.el = 0.02; }
+        else if (v === "side") { cam.az = -1.57; cam.el = 0.02; }
+        cam.panX = 0; cam.panY = 0;
+        drawStudio3D();
+      });
+    });
+    document.getElementById("studioResetCam")?.addEventListener("click", () => {
+      cam.az = -0.68; cam.el = 0.56; cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
+      drawStudio3D();
+    });
+    ["laySlab", "layBeams", "laySupports", "layLoads", "layNodes"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", drawStudio3D);
+    });
+
+    // Mouse drag orbit / pan / wheel zoom
+    studioWrap.addEventListener("contextmenu", (e) => e.preventDefault());
+    studioWrap.addEventListener("mousedown", (e) => {
+      dragging = true;
+      panMode = e.button === 2 || e.shiftKey;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (panMode) {
+        cam.panX += dx; cam.panY += dy;
+      } else {
+        cam.az -= dx * 0.0085;
+        cam.el = Math.max(-1.55, Math.min(1.57, cam.el + dy * 0.0085));
+      }
+      drawStudio3D();
+    });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    studioWrap.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      cam.zoom = Math.max(0.3, Math.min(4.5, cam.zoom * (e.deltaY < 0 ? 1.1 : 0.91)));
+      drawStudio3D();
+    }, { passive: false });
+
+    // ResizeObserver ensures crisp canvas whenever tab-code becomes visible or window resizes
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => drawStudio3D()).observe(studioWrap);
+    } else {
+      window.addEventListener("resize", drawStudio3D);
+    }
+
+    // Load default preset
+    studioCodeEl.value = STUDIO_PRESETS.slab3x3;
+    runStudioCode();
+  }
 })();
 </script>
 </body>
