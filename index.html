@@ -638,6 +638,44 @@ code {
   color: var(--ink); font-weight: 600; padding: 2px 7px; border-radius: 6px;
   background: var(--sunk); border: 1px solid var(--line);
 }
+.studio-canvas-wrap.flash { box-shadow: inset 0 0 0 2.5px #38BDF8; }
+.studio-mini-btn.run.ok-flash { background: #10B981; border-color: #10B981; color: #fff; }
+.studio-ex-box {
+  margin-bottom: 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface-2); padding: 12px 14px;
+}
+.studio-ex-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px;
+}
+.studio-ex-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.studio-ex-tab {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 7px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body); transition: all 0.14s;
+}
+.studio-ex-tab:hover { border-color: var(--accent); color: var(--accent-ink); }
+.studio-ex-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.studio-ex-tab.done { border-color: var(--good); color: var(--ok-fg); background: var(--ok-bg); }
+.studio-ex-tab.done.active { background: var(--good); color: #fff; border-color: var(--good); }
+.studio-ex-body { font-size: 13px; color: var(--ink); line-height: 1.52; }
+.studio-ex-body p { margin: 0 0 8px; }
+.studio-ex-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.studio-ex-hint {
+  display: none; margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+  background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 12.4px; color: var(--ink);
+}
+.studio-ex-hint.open { display: block; }
+.studio-ex-checks {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+}
+.ex-chk {
+  font-size: 11.8px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
+  font-family: var(--font-mono);
+}
+.ex-chk.pass { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--good); }
+.ex-chk.fail { background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--bad); }
 
 @media (max-width: 900px) {
   .topbar { padding: 0 12px; gap: 8px; }
@@ -973,6 +1011,30 @@ code {
             <button type="button" class="studio-preset-btn" data-preset="frame3d">4. Khung BTCT 3 tầng</button>
             <button type="button" class="studio-preset-btn" data-preset="truss3d">5. Dàn thép 3D</button>
           </div>
+        </div>
+
+        <div class="studio-ex-box" id="studioExBox">
+          <div class="studio-ex-top">
+            <strong style="font-size:13.2px;color:var(--ink)">Bài tập thực hành tự code tay (6 cấp độ — có tự chấm điểm trên mô hình 3D):</strong>
+            <span id="studioExProgress" style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted)">Hoàn thành: 0/6</span>
+          </div>
+          <div class="studio-ex-tabs" id="studioExTabs">
+            <button type="button" class="studio-ex-tab active" data-ex="ex1">BT 1: Ô sàn đơn</button>
+            <button type="button" class="studio-ex-tab" data-ex="ex2">BT 2: Lỗ mở &amp; Mũ cột</button>
+            <button type="button" class="studio-ex-tab" data-ex="ex3">BT 3: Lõi vách &amp; Dầm chuyển</button>
+            <button type="button" class="studio-ex-tab" data-ex="ex4">BT 4: Móng bè-cọc KPP</button>
+            <button type="button" class="studio-ex-tab" data-ex="ex5">BT 5: Khung 3D 4 tầng</button>
+            <button type="button" class="studio-ex-tab" data-ex="ex6">BT 6: Dàn 3D tự khai nút</button>
+          </div>
+          <div class="studio-ex-body" id="studioExBody" style="margin-top:9px"></div>
+          <div class="studio-ex-actions">
+            <button type="button" class="studio-mini-btn run" id="exLoadStarter">✎ Nạp khung bài tập vào Ô 1</button>
+            <button type="button" class="studio-mini-btn" id="exCheckBtn">✓ Kiểm tra đáp án</button>
+            <button type="button" class="studio-mini-btn" id="exHintBtn">💡 Xem hướng dẫn từng bước</button>
+            <button type="button" class="studio-mini-btn" id="exSolBtn">👁 Xem lời giải mẫu</button>
+          </div>
+          <div class="studio-ex-hint" id="studioExHint"></div>
+          <div class="studio-ex-checks" id="studioExChecks"></div>
         </div>
 
         <div class="studio-grid">
@@ -1631,6 +1693,10 @@ infocad_plot.plot(&quot;slab_contour&quot;, &quot;san_tu_code_design&quot;, r&qu
       }
     }
     if (o.scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (tabId === "tab-code" && typeof window.__redrawStudio3D === "function") {
+      requestAnimationFrame(() => window.__redrawStudio3D());
+      setTimeout(() => window.__redrawStudio3D(), 80);
+    }
   }
   navBtns.forEach((b) => b.addEventListener("click", () => activateTab(b.dataset.tab)));
   topTabs.forEach((b) => b.addEventListener("click", () => activateTab(b.dataset.tab)));
@@ -2333,7 +2399,18 @@ spec = {
     if (sIdx < 0 || eIdx <= sIdx) {
       throw new Error("Không tìm thấy khối cấu hình { ... } trong code.");
     }
+    // Optional simple scalar variable declarations before '{' (e.g. Lx = 8.0)
+    const vars = {};
+    const header = clean.slice(0, sIdx);
+    const varRx = /^\s*([A-Za-z_]\w*)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/gm;
+    let vm;
+    while ((vm = varRx.exec(header)) !== null) {
+      vars[vm[1]] = vm[2];
+    }
     let body = clean.slice(sIdx, eIdx + 1);
+    for (const [k, v] of Object.entries(vars)) {
+      body = body.replace(new RegExp(`\\b${k}\\b`, "g"), v);
+    }
     // Replace single-quoted strings with double-quoted strings safely
     body = body.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, inner) => '"' + inner.replace(/"/g, '\\"') + '"');
     // Python keywords -> JSON
@@ -2797,22 +2874,385 @@ spec = {
       });
     }
 
-    function runStudioCode() {
+    function runStudioCode(fromUserClick) {
+      const runBtn = document.getElementById("studioRunBtn");
       try {
         const cfg = parsePythonDict(studioCodeEl.value);
         model3D = compileModel3D(cfg);
         const b = fitBounds(model3D);
+        const nowStr = new Date().toTimeString().slice(0, 8);
         studioStatus.className = "studio-status ok";
-        studioStatus.textContent = `✓ Hợp lệ — ${cfg.name || "Model"} | ${model3D.nodes.length} nút, ${model3D.faces.length} mặt, ${model3D.members.length} thanh, ${model3D.supports.length} gối`;
+        studioStatus.textContent = `✓ Đã vẽ 3D (${nowStr}) — ${cfg.name || "Model"} | ${model3D.nodes.length} nút, ${model3D.faces.length} mặt, ${model3D.members.length} thanh, ${model3D.supports.length} gối`;
         if (studioStats) {
           studioStats.textContent = `${b.dx.toFixed(1)}×${b.dy.toFixed(1)}×${b.dz.toFixed(1)} m`;
         }
         drawStudio3D();
+        if (fromUserClick) {
+          studioWrap.classList.add("flash");
+          setTimeout(() => studioWrap.classList.remove("flash"), 360);
+          if (runBtn) {
+            runBtn.classList.add("ok-flash");
+            runBtn.textContent = "✓ Đã cập nhật 3D";
+            setTimeout(() => {
+              runBtn.classList.remove("ok-flash");
+              runBtn.textContent = "▶ Chạy & Vẽ 3D";
+            }, 900);
+          }
+        }
+        return { cfg, model3D, bounds: b };
       } catch (err) {
         studioStatus.className = "studio-status err";
-        studioStatus.textContent = `✗ Lỗi cú pháp: ${err.message}`;
+        studioStatus.textContent = `✗ Lỗi cú pháp: ${err.message} (kiểm tra dấu ngoặc, dấu phẩy hoặc ngoặc kép)`;
+        return null;
       }
     }
+    window.__redrawStudio3D = drawStudio3D;
+
+    // =========================================================================
+    // 6 GUIDED HANDS-ON EXERCISES WITH AUTO-GRADER
+    // =========================================================================
+    const LS_EX_DONE = "infocad26_studio_ex_done_v1";
+    let exDone = {};
+    try { exDone = JSON.parse(localStorage.getItem(LS_EX_DONE) || "{}"); } catch (_) {}
+    let currentExId = "ex1";
+
+    const STUDIO_EXERCISES = {
+      ex1: {
+        title: "Bài tập 1 (Cơ bản): Tự code ô sàn đơn 8×6 m có dầm biên",
+        desc: "Viết cấu hình <code>slab_cfg</code> cho 1 ô sàn BTCT kích thước <strong>8 m × 6 m</strong>, chia lưới <code>mesh_size_m &le; 1.0</code>, chiều dày <code>0.20 m</code>, tựa 4 góc <code>\"grid_columns\"</code> và có <strong>dầm biên</strong> (<code>beams.perimeter</code>).",
+        hint: "<strong>Bước 1:</strong> Đặt <code>\"grid_x\": [0.0, 8.0]</code> và <code>\"grid_y\": [0.0, 6.0]</code>.<br><strong>Bước 2:</strong> Đặt <code>\"mesh_size_m\": 1.0</code> và <code>\"thickness_m\": 0.20</code>.<br><strong>Bước 3:</strong> Thêm <code>\"beams\": {\"perimeter\": {\"height\": 0.50, \"width\": 0.30}}</code> rồi bấm <strong>▶ Chạy &amp; Vẽ 3D</strong> và <strong>✓ Kiểm tra đáp án</strong>.",
+        starter: `# BÀI TẬP 1: Hoàn thiện ô sàn đơn 8m x 6m, dày 0.20m, lưới <= 1.0m, có dầm biên
+slab_cfg = {
+  "name": "BT1_O_San_8x6",
+  "grid_x": [0.0, 6.0],      # TODO: sửa thành 8.0 m
+  "grid_y": [0.0, 5.0],      # TODO: sửa thành 6.0 m
+  "mesh_size_m": 1.5,        # TODO: sửa <= 1.0 m
+  "thickness_m": 0.18,       # TODO: sửa thành 0.20 m
+  "concrete": "B25",
+  "supports": "grid_columns"
+  # TODO: thêm "beams": {"perimeter": {"height": 0.50, "width": 0.30}}
+}`,
+        solution: `# LỜI GIẢI BÀI TẬP 1: Ô sàn đơn 8m x 6m có dầm biên
+slab_cfg = {
+  "name": "BT1_O_San_8x6",
+  "grid_x": [0.0, 8.0],
+  "grid_y": [0.0, 6.0],
+  "mesh_size_m": 1.0,
+  "thickness_m": 0.20,
+  "concrete": "B25",
+  "beams": {
+    "perimeter": {"height": 0.50, "width": 0.30}
+  },
+  "supports": "grid_columns",
+  "code": "TCVN"
+}`,
+        grade: (cfg, m, b) => [
+          { label: "Nhịp X = 8.0 m", ok: Math.abs(b.dx - 8.0) < 0.05 },
+          { label: "Nhịp Y = 6.0 m", ok: Math.abs(b.dy - 6.0) < 0.05 },
+          { label: "Chiều dày h = 0.20 m", ok: Math.abs((+cfg.thickness_m || 0) - 0.20) < 0.005 },
+          { label: "Lưới <= 1.0 m", ok: (+cfg.mesh_size_m || 9) <= 1.01 },
+          { label: "Có dầm biên perimeter", ok: !!(cfg.beams && cfg.beams.perimeter) }
+        ]
+      },
+      ex2: {
+        title: "Bài tập 2: Sàn 2×2 nhịp (12×10 m) + Lỗ mở cầu thang + Mũ cột",
+        desc: "Dựng sàn phẳng 2×2 nhịp (<code>grid_x=[0,6,12]</code>, <code>grid_y=[0,5,10]</code>), khoét <strong>1 lỗ mở cầu thang</strong> kích thước <strong>3×2 m</strong> tại <code>[6..9] × [5..7]</code> và bố trí <strong>1 mũ cột</strong> dày <code>&ge; 0.32 m</code> quanh cột giữa <code>(6, 5)</code>.",
+        hint: "<strong>Bước 1:</strong> Thêm khóa <code>\"openings\": [{\"x1\": 6.0, \"x2\": 9.0, \"y1\": 5.0, \"y2\": 7.0}]</code>.<br><strong>Bước 2:</strong> Thêm khóa <code>\"drop_panels\": [{\"x1\": 4.5, \"x2\": 7.5, \"y1\": 3.5, \"y2\": 6.5, \"thickness_m\": 0.35}]</code>.<br><em>Mẹo:</em> Có thể bấm nút <code>+ Lỗ mở</code> và <code>+ Mũ cột</code> ở thanh hướng dẫn ngay dưới Ô 1 rồi sửa số!",
+        starter: `# BÀI TẬP 2: Thêm lỗ mở 3x2m tại [6..9]x[5..7] và 1 mũ cột dày >= 0.32m
+slab_cfg = {
+  "name": "BT2_San_2x2_LoMo",
+  "grid_x": [0.0, 6.0, 12.0],
+  "grid_y": [0.0, 5.0, 10.0],
+  "mesh_size_m": 1.0,
+  "thickness_m": 0.22,
+  "concrete": "B25",
+  "openings": [],      # TODO: thêm lỗ mở [6..9] x [5..7]
+  "drop_panels": [],   # TODO: thêm mũ cột dày >= 0.32m quanh (6, 5)
+  "supports": "grid_columns",
+  "code": "TCVN"
+}`,
+        solution: `# LỜI GIẢI BÀI TẬP 2: Sàn 2x2 nhịp + Lỗ mở 3x2m + Mũ cột 350mm
+slab_cfg = {
+  "name": "BT2_San_2x2_LoMo",
+  "grid_x": [0.0, 6.0, 12.0],
+  "grid_y": [0.0, 5.0, 10.0],
+  "mesh_size_m": 1.0,
+  "thickness_m": 0.22,
+  "concrete": "B25",
+  "openings": [
+    {"x1": 6.0, "x2": 9.0, "y1": 5.0, "y2": 7.0}
+  ],
+  "drop_panels": [
+    {"x1": 4.5, "x2": 7.5, "y1": 3.5, "y2": 6.5, "thickness_m": 0.35}
+  ],
+  "supports": "grid_columns",
+  "code": "TCVN"
+}`,
+        grade: (cfg, m, b) => {
+          const ops = cfg.openings || [];
+          const hasOp = ops.some((o) => Math.abs(Math.abs(+o.x2 - +o.x1) * Math.abs(+o.y2 - +o.y1) - 6.0) < 0.5);
+          const drops = cfg.drop_panels || [];
+          const hasDrop = drops.some((d) => (+d.thickness_m || 0) >= 0.32);
+          return [
+            { label: "Mặt bằng 12×10 m", ok: Math.abs(b.dx - 12.0) < 0.05 && Math.abs(b.dy - 10.0) < 0.05 },
+            { label: "Có lỗ mở 3×2 m (~6 m²)", ok: hasOp },
+            { label: "Có mũ cột dày >= 0.32 m", ok: hasDrop }
+          ];
+        }
+      },
+      ex3: {
+        title: "Bài tập 3 (Chuẩn Châu Âu EC2): Lõi vách chữ C + Dầm chuyển + Tải cột chuyển",
+        desc: "Trên sàn <code>24×16 m</code> (<code>code: \"EC2\"</code>), khoét lỗ thang máy <code>[8..12]×[6..10]</code>, bao <strong>&ge; 3 đoạn vách lõi</strong> (<code>wall_supports</code>), thêm <strong>&ge; 1 dầm chuyển</strong> (<code>transfer_beams</code>) và đặt <strong>tải tập trung &le; -1000 kN</strong> (<code>point_loads</code>).",
+        hint: "<strong>Bước 1:</strong> Đặt <code>\"code\": \"EC2\"</code>.<br><strong>Bước 2:</strong> Thêm 3 đoạn <code>wall_supports</code> dọc 3 cạnh lỗ mở <code>(8,6)→(12,6)</code>, <code>(12,6)→(12,10)</code>, <code>(8,10)→(12,10)</code>.<br><strong>Bước 3:</strong> Thêm 1 <code>transfer_beams</code> dọc trục <code>y=8</code> từ <code>x=0→8</code> và 1 <code>point_loads</code> <code>{\"x\": 4.0, \"y\": 8.0, \"fz_kn\": -1500.0}</code>.",
+        starter: `# BÀI TẬP 3 (EC2): Thêm 3 đoạn vách lõi + 1 dầm chuyển + 1 tải tập trung <= -1000 kN
+slab_cfg = {
+  "name": "BT3_EC2_LoiVach_DamChuyen",
+  "grid_x": [0.0, 8.0, 16.0, 24.0],
+  "grid_y": [0.0, 8.0, 16.0],
+  "mesh_size_m": 2.0,
+  "thickness_m": 0.28,
+  "concrete": "C30/37",
+  "openings": [{"x1": 8.0, "x2": 12.0, "y1": 6.0, "y2": 10.0}],
+  "wall_supports": [],   # TODO: thêm 3 đoạn vách quanh lỗ mở
+  "transfer_beams": [],  # TODO: thêm 1 dầm chuyển height=1.20, width=0.60
+  "point_loads": [],     # TODO: thêm lực tập trung fz_kn <= -1000
+  "supports": "grid_columns",
+  "code": "EC2"
+}`,
+        solution: `# LỜI GIẢI BÀI TẬP 3: Sàn EC2 có lõi vách chữ C + dầm chuyển + tải cột chuyển
+slab_cfg = {
+  "name": "BT3_EC2_LoiVach_DamChuyen",
+  "grid_x": [0.0, 8.0, 16.0, 24.0],
+  "grid_y": [0.0, 8.0, 16.0],
+  "mesh_size_m": 2.0,
+  "thickness_m": 0.28,
+  "concrete": "C30/37",
+  "openings": [{"x1": 8.0, "x2": 12.0, "y1": 6.0, "y2": 10.0}],
+  "wall_supports": [
+    {"x1": 8.0, "y1": 6.0, "x2": 12.0, "y2": 6.0},
+    {"x1": 12.0, "y1": 6.0, "x2": 12.0, "y2": 10.0},
+    {"x1": 8.0, "y1": 10.0, "x2": 12.0, "y2": 10.0}
+  ],
+  "transfer_beams": [
+    {"x1": 0.0, "y1": 8.0, "x2": 8.0, "y2": 8.0, "height": 1.20, "width": 0.60}
+  ],
+  "point_loads": [
+    {"x": 4.0, "y": 8.0, "fz_kn": -1500.0, "lc": 2}
+  ],
+  "supports": "grid_columns",
+  "code": "EC2",
+  "en1990_610ab": True
+}`,
+        grade: (cfg) => [
+          { label: "Chuẩn EC2", ok: String(cfg.code || "").toUpperCase() === "EC2" },
+          { label: "Có lỗ mở lõi", ok: (cfg.openings || []).length >= 1 },
+          { label: ">= 3 đoạn vách lõi", ok: (cfg.wall_supports || []).length >= 3 },
+          { label: ">= 1 dầm chuyển", ok: (cfg.transfer_beams || cfg.extra_beams || []).length >= 1 },
+          { label: "Tải tập trung <= -1000 kN", ok: (cfg.point_loads || []).some((p) => (+p.fz_kn || 0) <= -1000) }
+        ]
+      },
+      ex4: {
+        title: "Bài tập 4: Móng bè – Cọc liên hợp KPP trên nền đàn hồi Winkler",
+        desc: "Dựng đài móng <code>20×16 m</code> dày <code>1.20 m</code> trên nền đàn hồi <code>bedding_kz_mn_m3 &gt; 0</code>, đặt <code>supports: \"bedding\"</code>, bố trí <strong>&ge; 6 cọc KPP</strong> (<code>pile_supports</code>) và <strong>&ge; 2 tải chân cột</strong> (<code>point_loads</code>).",
+        hint: "<strong>Bước 1:</strong> Đặt <code>\"bedding_kz_mn_m3\": 20.0</code> và <code>\"supports\": \"bedding\"</code>.<br><strong>Bước 2:</strong> Thêm tối thiểu 6 điểm vào <code>\"pile_supports\"</code> (vd <code>{\"x\": 6.0, \"y\": 6.0, \"kz_mn_m\": 400.0}</code>).<br><strong>Bước 3:</strong> Thêm ít nhất 2 tải chân cột vào <code>\"point_loads\"</code> (vd <code>fz_kn: -5000</code>).",
+        starter: `# BÀI TẬP 4: Móng bè-cọc KPP 20x16m (nền Winkler + >= 6 cọc + >= 2 tải chân cột)
+slab_cfg = {
+  "name": "BT4_Mong_KPP_20x16",
+  "grid_x": [0.0, 10.0, 20.0],
+  "grid_y": [0.0, 8.0, 16.0],
+  "mesh_size_m": 2.0,
+  "thickness_m": 1.20,
+  "concrete": "C35/45",
+  "bedding_kz_mn_m3": 0.0,  # TODO: bật hệ số nền > 0 (vd 20.0 MN/m3)
+  "supports": "bedding",
+  "pile_supports": [
+    {"x": 6.0, "y": 6.0, "kz_mn_m": 400.0}
+    # TODO: thêm cho đủ >= 6 cọc KPP
+  ],
+  "point_loads": [],        # TODO: thêm >= 2 tải chân cột (vd -5000 kN)
+  "code": "EC2"
+}`,
+        solution: `# LỜI GIẢI BÀI TẬP 4: Móng bè-cọc KPP 20x16m với 6 cọc & 2 tải cột
+slab_cfg = {
+  "name": "BT4_Mong_KPP_20x16",
+  "grid_x": [0.0, 10.0, 20.0],
+  "grid_y": [0.0, 8.0, 16.0],
+  "mesh_size_m": 2.0,
+  "thickness_m": 1.20,
+  "concrete": "C35/45",
+  "bedding_kz_mn_m3": 20.0,
+  "supports": "bedding",
+  "pile_supports": [
+    {"x": 6.0, "y": 5.0, "kz_mn_m": 400.0},
+    {"x": 10.0, "y": 5.0, "kz_mn_m": 400.0},
+    {"x": 14.0, "y": 5.0, "kz_mn_m": 400.0},
+    {"x": 6.0, "y": 11.0, "kz_mn_m": 400.0},
+    {"x": 10.0, "y": 11.0, "kz_mn_m": 400.0},
+    {"x": 14.0, "y": 11.0, "kz_mn_m": 400.0}
+  ],
+  "point_loads": [
+    {"x": 6.0, "y": 8.0, "fz_kn": -5500.0},
+    {"x": 14.0, "y": 8.0, "fz_kn": -5500.0}
+  ],
+  "code": "EC2"
+}`,
+        grade: (cfg) => [
+          { label: "Bật nền đàn hồi kz > 0", ok: (+cfg.bedding_kz_mn_m3 || 0) > 0 },
+          { label: "Chế độ supports='bedding'", ok: cfg.supports === "bedding" },
+          { label: ">= 6 cọc KPP", ok: (cfg.pile_supports || []).length >= 6 },
+          { label: ">= 2 tải chân cột", ok: (cfg.point_loads || []).length >= 2 }
+        ]
+      },
+      ex5: {
+        title: "Bài tập 5: Tự code Khung nhà BTCT 3D 4 tầng chịu gió ngang",
+        desc: "Dùng <code>frame_cfg</code> dựng khung 3D <strong>3 nhịp X (18 m) × 2 nhịp Y (10 m) × 4 tầng</strong> (<code>stories_z</code> có 5 cao độ từ <code>0</code> lên <code>13.8 m</code>), bật sàn 3D (<code>with_slabs: True</code>) và gắn <strong>&ge; 2 lực gió ngang <code>fx_kn &gt; 0</code></strong>.",
+        hint: "<strong>Bước 1:</strong> Khai báo <code>\"stories_z\": [0.0, 3.9, 7.2, 10.5, 13.8]</code> (5 mốc = 4 tầng).<br><strong>Bước 2:</strong> Đặt <code>\"with_slabs\": True</code>.<br><strong>Bước 3:</strong> Thêm 2 mục <code>point_loads</code> có <code>\"fx_kn\": 40.0</code> tại cao độ tầng 3 &amp; tầng 4.",
+        starter: `# BÀI TẬP 5: Nâng khung lên 4 tầng (5 cao độ stories_z) + bật sàn + gắn >= 2 lực gió fx_kn
+frame_cfg = {
+  "name": "BT5_Khung_4Tang_3D",
+  "grid_x": [0.0, 6.0, 12.0, 18.0],
+  "grid_y": [0.0, 5.0, 10.0],
+  "stories_z": [0.0, 3.9, 7.2],  # TODO: thêm tầng 3 (10.5) & tầng 4 (13.8)
+  "with_slabs": False,           # TODO: đổi thành True
+  "point_loads": []              # TODO: thêm >= 2 lực gió ngang fx_kn > 0
+}`,
+        solution: `# LỜI GIẢI BÀI TẬP 5: Khung nhà BTCT 3D 4 tầng chịu tải gió ngang
+frame_cfg = {
+  "name": "BT5_Khung_4Tang_3D",
+  "grid_x": [0.0, 6.0, 12.0, 18.0],
+  "grid_y": [0.0, 5.0, 10.0],
+  "stories_z": [0.0, 3.9, 7.2, 10.5, 13.8],
+  "with_slabs": True,
+  "point_loads": [
+    {"x": 0.0, "y": 5.0, "z": 10.5, "fx_kn": 40.0},
+    {"x": 0.0, "y": 5.0, "z": 13.8, "fx_kn": 55.0}
+  ]
+}`,
+        grade: (cfg, m, b) => [
+          { label: "Đủ 4 tầng (5 cao độ Z)", ok: Array.isArray(cfg.stories_z) && cfg.stories_z.length >= 5 },
+          { label: "Khung 18×10 m", ok: Math.abs(b.dx - 18.0) < 0.05 && Math.abs(b.dy - 10.0) < 0.05 },
+          { label: "Bật sàn 3D (with_slabs)", ok: cfg.with_slabs === true },
+          { label: ">= 2 lực gió fx_kn > 0", ok: (cfg.point_loads || []).filter((p) => (+p.fx_kn || 0) > 0).length >= 2 }
+        ]
+      },
+      ex6: {
+        title: "Bài tập 6 (Nâng cao): Tự khai báo nút & thanh dựng kết cấu 3D tùy ý",
+        desc: "Tự viết <code>spec</code> thuần <code>nodes</code> + <code>members</code> dựng 1 tháp/dàn không gian 3D có <strong>&ge; 6 nút</strong>, <strong>&ge; 8 thanh</strong>, chiều cao <strong>Z &ge; 4.0 m</strong>, <strong>&ge; 2 gối tựa</strong> và <strong>&ge; 1 tải tập trung</strong>.",
+        hint: "<strong>Bước 1:</strong> Khai báo 4 nút chân ở <code>z: 0</code> và ít nhất 2 nút đỉnh ở <code>z: 5</code>.<br><strong>Bước 2:</strong> Nối các thanh chân cột, dầm đỉnh và thanh giằng chéo trong <code>\"members\"</code> (đủ &ge; 8 thanh).<br><strong>Bước 3:</strong> Đặt <code>\"supports\"</code> cho các nút chân và 1 lực <code>\"point_loads\"</code> ở đỉnh.",
+        starter: `# BÀI TẬP 6: Tự khai báo nút & thanh dựng tháp/dàn 3D cao >= 4m (>=6 nút, >=8 thanh)
+spec = {
+  "name": "BT6_Thap_Dan_3D",
+  "nodes": [
+    {"id": 1, "x": 0, "y": 0, "z": 0},
+    {"id": 2, "x": 6, "y": 0, "z": 0},
+    {"id": 3, "x": 6, "y": 6, "z": 0},
+    {"id": 4, "x": 0, "y": 6, "z": 0}
+    # TODO: thêm ít nhất 2 nút đỉnh ở z >= 4.0
+  ],
+  "members": [
+    {"start": 1, "end": 2}, {"start": 2, "end": 3},
+    {"start": 3, "end": 4}, {"start": 4, "end": 1}
+    # TODO: nối thêm cột & thanh chéo lên nút đỉnh (đủ >= 8 thanh)
+  ],
+  "supports": [{"node": 1}, {"node": 2}, {"node": 3}, {"node": 4}],
+  "point_loads": []
+}`,
+        solution: `# LỜI GIẢI BÀI TẬP 6: Khung tháp 3D 6 nút, 11 thanh, cao 5m
+spec = {
+  "name": "BT6_Thap_Dan_3D",
+  "nodes": [
+    {"id": 1, "x": 0, "y": 0, "z": 0},
+    {"id": 2, "x": 6, "y": 0, "z": 0},
+    {"id": 3, "x": 6, "y": 6, "z": 0},
+    {"id": 4, "x": 0, "y": 6, "z": 0},
+    {"id": 5, "x": 2, "y": 3, "z": 5.0},
+    {"id": 6, "x": 4, "y": 3, "z": 5.0}
+  ],
+  "members": [
+    {"start": 1, "end": 2}, {"start": 2, "end": 3},
+    {"start": 3, "end": 4}, {"start": 4, "end": 1},
+    {"start": 1, "end": 5}, {"start": 4, "end": 5},
+    {"start": 2, "end": 6}, {"start": 3, "end": 6},
+    {"start": 5, "end": 6}, {"start": 1, "end": 6}, {"start": 4, "end": 6}
+  ],
+  "supports": [{"node": 1}, {"node": 2}, {"node": 3}, {"node": 4}],
+  "point_loads": [{"x": 3, "y": 3, "z": 5.0, "fz_kn": -200.0}]
+}`,
+        grade: (cfg, m, b) => [
+          { label: ">= 6 nút", ok: m.nodes.length >= 6 },
+          { label: ">= 8 thanh", ok: m.members.length >= 8 },
+          { label: "Chiều cao Z >= 4.0 m", ok: b.dz >= 4.0 - 1e-3 },
+          { label: ">= 2 gối tựa", ok: m.supports.length >= 2 },
+          { label: ">= 1 tải tập trung", ok: m.loads.length >= 1 }
+        ]
+      }
+    };
+
+    const exBodyEl = document.getElementById("studioExBody");
+    const exHintEl = document.getElementById("studioExHint");
+    const exChecksEl = document.getElementById("studioExChecks");
+    const exProgEl = document.getElementById("studioExProgress");
+
+    function renderExProgress() {
+      const doneCount = Object.keys(STUDIO_EXERCISES).filter((k) => exDone[k]).length;
+      if (exProgEl) exProgEl.textContent = `Hoàn thành: ${doneCount}/${Object.keys(STUDIO_EXERCISES).length}`;
+      document.querySelectorAll(".studio-ex-tab").forEach((b) => {
+        const k = b.getAttribute("data-ex");
+        b.classList.toggle("done", !!exDone[k]);
+        b.classList.toggle("active", k === currentExId);
+      });
+    }
+
+    function selectExercise(exId) {
+      const ex = STUDIO_EXERCISES[exId];
+      if (!ex) return;
+      currentExId = exId;
+      if (exBodyEl) exBodyEl.innerHTML = `<p><strong>${ex.title}:</strong> ${ex.desc}</p>`;
+      if (exHintEl) { exHintEl.innerHTML = ex.hint; exHintEl.classList.remove("open"); }
+      if (exChecksEl) exChecksEl.innerHTML = "";
+      renderExProgress();
+    }
+
+    document.querySelectorAll(".studio-ex-tab").forEach((b) => {
+      b.addEventListener("click", () => selectExercise(b.getAttribute("data-ex")));
+    });
+    document.getElementById("exLoadStarter")?.addEventListener("click", () => {
+      const ex = STUDIO_EXERCISES[currentExId];
+      if (!ex) return;
+      studioCodeEl.value = ex.starter;
+      cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
+      runStudioCode(true);
+      if (exChecksEl) exChecksEl.innerHTML = '<span style="font-size:12px;color:var(--muted)">Đã nạp khung bài tập vào Ô 1 — hãy sửa các dòng <code># TODO</code> rồi bấm <strong>✓ Kiểm tra đáp án</strong>.</span>';
+    });
+    document.getElementById("exHintBtn")?.addEventListener("click", () => {
+      if (exHintEl) exHintEl.classList.toggle("open");
+    });
+    document.getElementById("exSolBtn")?.addEventListener("click", () => {
+      const ex = STUDIO_EXERCISES[currentExId];
+      if (!ex) return;
+      studioCodeEl.value = ex.solution;
+      cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
+      runStudioCode(true);
+    });
+    document.getElementById("exCheckBtn")?.addEventListener("click", () => {
+      const ex = STUDIO_EXERCISES[currentExId];
+      const res = runStudioCode(true);
+      if (!ex || !exChecksEl) return;
+      if (!res) {
+        exChecksEl.innerHTML = '<span class="ex-chk fail">✗ Code đang lỗi cú pháp — hãy sửa lỗi đỏ bên dưới Ô 1 trước khi chấm.</span>';
+        return;
+      }
+      const checks = ex.grade(res.cfg, res.model3D, res.bounds);
+      const allPass = checks.every((c) => c.ok);
+      exChecksEl.innerHTML = checks.map((c) => `<span class="ex-chk ${c.ok ? "pass" : "fail"}">${c.ok ? "✓" : "✗"} ${c.label}</span>`).join("") +
+        (allPass ? '<span class="ex-chk pass" style="font-weight:800">★ HOÀN THÀNH XUẤT SẮC!</span>' : "");
+      if (allPass) {
+        exDone[currentExId] = true;
+        try { localStorage.setItem(LS_EX_DONE, JSON.stringify(exDone)); } catch (_) {}
+        renderExProgress();
+      }
+    });
+    selectExercise("ex1");
 
     // Presets
     document.querySelectorAll(".studio-preset-btn").forEach((btn) => {
@@ -2864,7 +3304,7 @@ spec = {
       debounceTimer = setTimeout(runStudioCode, 320);
     });
     studioCodeEl.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runStudioCode(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runStudioCode(true); }
       if (e.key === "Tab") {
         e.preventDefault();
         const s = studioCodeEl.selectionStart, en = studioCodeEl.selectionEnd;
@@ -2872,7 +3312,7 @@ spec = {
         studioCodeEl.selectionStart = studioCodeEl.selectionEnd = s + 2;
       }
     });
-    document.getElementById("studioRunBtn")?.addEventListener("click", runStudioCode);
+    document.getElementById("studioRunBtn")?.addEventListener("click", () => runStudioCode(true));
     document.getElementById("studioCopyBtn")?.addEventListener("click", async (e) => {
       try {
         await navigator.clipboard.writeText(studioCodeEl.value);
