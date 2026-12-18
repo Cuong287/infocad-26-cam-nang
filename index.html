@@ -525,157 +525,203 @@ code {
 }
 .flow-svg { width: 100%; max-width: 960px; height: auto; display: block; margin: 10px auto; }
 
-/* Interactive Split-Screen Code & 3D Model Studio */
-.studio-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--shadow), var(--surface-highlight);
+/* CodeLearn + FEM 3-Pane Interactive Studio IDE */
+body.wide-studio .main { max-width: 1480px; padding: 18px 22px 64px; }
+.cl-shell {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; margin-bottom: 22px; box-shadow: var(--shadow-md);
 }
-.studio-toolbar {
+.cl-topbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 10px; margin-bottom: 12px;
+  gap: 10px; padding: 10px 14px; background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
-.studio-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.studio-preset-btn {
+.cl-top-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.cl-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.cl-ex-pill {
   border: 1px solid var(--line); background: var(--sunk); color: var(--ink);
-  border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 600;
-  cursor: pointer; font-family: var(--font-body); transition: all 0.15s var(--ease);
-}
-.studio-preset-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
-.studio-preset-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.studio-grid {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 14px; align-items: stretch;
-}
-@media (max-width: 980px) { .studio-grid { grid-template-columns: minmax(0, 1fr); } }
-.studio-pane {
-  display: flex; flex-direction: column; min-width: 0;
-  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
-  background: var(--surface-2);
-}
-.studio-pane-hdr {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line);
-  font-size: 12.5px; font-weight: 700; color: var(--ink); flex-wrap: wrap;
-}
-.studio-pane-hdr .hdr-badge {
-  font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 6px;
-  background: var(--accent-soft); color: var(--accent-ink); font-weight: 700;
-}
-.studio-hdr-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-.studio-mini-btn {
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  border-radius: 6px; padding: 3px 8px; font-size: 11.5px; font-weight: 600;
+  border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 600;
   cursor: pointer; font-family: var(--font-body); transition: all 0.14s;
+  display: inline-flex; align-items: center; gap: 5px;
 }
-.studio-mini-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
-.studio-mini-btn.run { background: var(--accent); color: #fff; border-color: var(--accent); }
-.studio-mini-btn.run:hover { background: var(--accent-hover); color: #fff; }
-.studio-mini-btn.active { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
-.studio-editor {
-  width: 100%; min-height: 365px; flex: 1; resize: vertical;
-  border: none; outline: none; padding: 12px 14px;
-  background: var(--code-bg); color: var(--code-text);
-  font-family: var(--font-mono); font-size: 12.4px; line-height: 1.52;
-  tab-size: 2; white-space: pre; overflow: auto;
+.cl-ex-pill:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.cl-ex-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cl-ex-pill.done { border-color: var(--good); color: var(--ok-fg); background: var(--ok-bg); }
+.cl-ex-pill.done.active { background: var(--good); color: #fff; border-color: var(--good); }
+.cl-ex-pill .dot-done { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: none; }
+.cl-ex-pill.done .dot-done { display: inline-block; }
+.cl-prog-pill {
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+  padding: 4px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink);
 }
-.studio-guide {
-  border-top: 1px solid var(--line); background: var(--surface);
-  padding: 10px 12px; font-size: 12.2px; color: var(--muted);
+.cl-select {
+  height: 31px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--sunk); color: var(--ink); font-size: 12px; font-weight: 600;
+  font-family: var(--font-body); cursor: pointer;
 }
-.studio-guide-top {
+.cl-btn {
+  height: 31px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font-size: 12.2px; font-weight: 700;
+  cursor: pointer; font-family: var(--font-body); display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.14s; white-space: nowrap;
+}
+.cl-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.cl-btn.run { background: #2563EB; color: #fff; border-color: #2563EB; box-shadow: 0 1px 4px rgba(37,99,235,0.3); }
+.cl-btn.run:hover { background: #1D4ED8; color: #fff; }
+.cl-btn.run.ok-flash { background: #10B981; border-color: #10B981; color: #fff; }
+.cl-btn.submit { background: #059669; color: #fff; border-color: #059669; }
+.cl-btn.submit:hover { background: #047857; color: #fff; }
+.cl-workspace {
+  display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1.08fr);
+  min-height: 560px; align-items: stretch;
+}
+@media (max-width: 1220px) {
+  .cl-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .cl-problem { grid-column: 1 / -1; max-height: 320px; border-right: none !important; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .cl-workspace { grid-template-columns: minmax(0, 1fr); }
+  .cl-editor-pane { border-right: none !important; border-bottom: 1px solid var(--line); }
+}
+/* Col 1: Problem & Guide (CodeLearn style) */
+.cl-problem {
+  display: flex; flex-direction: column; min-width: 0;
+  border-right: 1px solid var(--line); background: var(--surface);
+}
+.cl-ptabs {
+  display: flex; border-bottom: 1px solid var(--line); background: var(--sunk); padding: 0 6px; gap: 2px;
+}
+.cl-ptab {
+  padding: 9px 11px; border: none; background: transparent; color: var(--muted);
+  font-size: 12.2px; font-weight: 700; cursor: pointer; font-family: var(--font-body);
+  position: relative; transition: color 0.14s;
+}
+.cl-ptab:hover { color: var(--ink); }
+.cl-ptab.active { color: var(--accent-ink); }
+.cl-ptab.active::after {
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: 0;
+  height: 2.5px; background: var(--accent); border-radius: 2px 2px 0 0;
+}
+.cl-pbody { flex: 1; overflow-y: auto; padding: 14px; font-size: 12.8px; line-height: 1.55; color: var(--ink); }
+.cl-ppane { display: none; }
+.cl-ppane.active { display: block; }
+.cl-diff {
+  display: inline-block; font-size: 10.8px; font-weight: 700; padding: 2px 8px;
+  border-radius: 99px; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.cl-diff.easy { background: var(--ok-bg); color: var(--ok-fg); }
+.cl-diff.mid { background: var(--warn-bg); color: var(--warn-fg); }
+.cl-diff.eu { background: var(--accent-soft); color: var(--accent-ink); }
+.cl-diff.hard { background: var(--violet-soft); color: var(--violet-ink); }
+.cl-tc-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.cl-tc-row {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-bottom: 6px; flex-wrap: wrap;
+  padding: 6px 9px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--sunk); font-size: 12px; font-family: var(--font-mono);
 }
-.studio-guide-top strong { color: var(--ink); font-size: 12.5px; }
-.studio-snippets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+.cl-tc-row.pass { background: var(--ok-bg); border-color: var(--good); color: var(--ok-fg); }
+.cl-tc-row.fail { background: var(--err-bg); border-color: var(--bad); color: var(--err-fg); }
+.cl-tc-badge { font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
+.studio-snippets { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 10px; }
 .studio-snip-btn {
   border: 1px dashed var(--border-strong); background: var(--sunk); color: var(--ink);
   border-radius: 6px; padding: 3px 8px; font-size: 11.2px; font-weight: 600; cursor: pointer;
   font-family: var(--font-mono); transition: all 0.14s;
 }
 .studio-snip-btn:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); border-style: solid; }
-.studio-guide-list {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px;
-  margin: 0; padding: 0; list-style: none; font-size: 11.8px; line-height: 1.45;
+.cl-kw-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 11.8px; color: var(--muted); }
+.cl-kw-list code { font-size: 11px; color: var(--accent-ink); }
+.cl-sol-pre {
+  margin: 8px 0 0; padding: 10px; border-radius: 8px; background: #0D1117; color: #E6EDF3;
+  font-family: var(--font-mono); font-size: 11.4px; line-height: 1.48; overflow: auto; max-height: 360px;
 }
-@media (max-width: 640px) { .studio-guide-list { grid-template-columns: minmax(0, 1fr); } }
-.studio-guide-list code { font-size: 11px; color: var(--accent-ink); }
+
+/* Col 2: CodeLearn Dark IDE Editor */
+.cl-editor-pane {
+  display: flex; flex-direction: column; min-width: 0;
+  background: #0D1117; border-right: 1px solid #21262D;
+}
+.cl-ide-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 12px; background: #161B22; border-bottom: 1px solid #21262D;
+  color: #C9D1D9; font-size: 12px; font-family: var(--font-mono);
+}
+.cl-ide-file { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #E6EDF3; }
+.cl-ide-file::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #38BDF8; }
+.cl-ide-actions { display: inline-flex; align-items: center; gap: 5px; }
+.cl-ide-btn {
+  border: 1px solid #30363D; background: #21262D; color: #C9D1D9;
+  border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body); transition: all 0.14s;
+}
+.cl-ide-btn:hover { background: #30363D; color: #fff; border-color: #58A6FF; }
+.cl-code-wrap { display: flex; flex: 1; min-height: 440px; position: relative; overflow: hidden; }
+.cl-gutter {
+  width: 40px; flex-shrink: 0; padding: 12px 6px 12px 0; text-align: right;
+  background: #0D1117; border-right: 1px solid #21262D; color: #484F58;
+  font-family: var(--font-mono); font-size: 12.4px; line-height: 1.54;
+  user-select: none; overflow: hidden; white-space: pre;
+}
+.studio-editor {
+  flex: 1; min-width: 0; border: none; outline: none; resize: none;
+  padding: 12px 12px; background: #0D1117; color: #E6EDF3;
+  font-family: var(--font-mono); font-size: 12.4px; line-height: 1.54;
+  tab-size: 2; white-space: pre; overflow: auto;
+}
 .studio-status {
-  padding: 6px 12px; font-size: 11.8px; font-family: var(--font-mono);
-  border-top: 1px solid var(--line); background: var(--sunk); color: var(--muted);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 7px 12px; font-size: 11.6px; font-family: var(--font-mono);
+  border-top: 1px solid #21262D; background: #161B22; color: #8B949E;
 }
-.studio-status.err { background: var(--err-bg); color: var(--err-fg); }
-.studio-status.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.studio-status.ok { color: #3FB950; }
+.studio-status.err { background: rgba(248, 81, 73, 0.14); color: #FF7B72; }
+
+/* Col 3: FEM 3D CAD Viewport */
+.cl-fem-pane { display: flex; flex-direction: column; min-width: 0; background: #090E1A; }
+.cl-fem-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 7px 10px; background: #111827; border-bottom: 1px solid #1F2937;
+  color: #E2E8F0; font-size: 11.8px; font-weight: 700; flex-wrap: wrap;
+}
+.cl-fem-btns { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.studio-mini-btn {
+  border: 1px solid #334155; background: #1E293B; color: #CBD5E1;
+  border-radius: 5px; padding: 3px 7px; font-size: 11px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-mono); transition: all 0.14s;
+}
+.studio-mini-btn:hover { border-color: #38BDF8; color: #fff; }
+.studio-mini-btn.active { background: #2563EB; color: #fff; border-color: #3B82F6; }
 .studio-canvas-wrap {
-  position: relative; flex: 1; min-height: 430px;
-  background: radial-gradient(circle at 50% 35%, #16213A 0%, #0B1120 100%);
+  position: relative; flex: 1; min-height: 440px;
+  background: radial-gradient(circle at 50% 40%, #131E35 0%, #070B14 100%);
   cursor: grab; user-select: none; overflow: hidden;
 }
 .studio-canvas-wrap:active { cursor: grabbing; }
-.studio-canvas { width: 100%; height: 100%; display: block; min-height: 430px; }
+.studio-canvas-wrap.flash { box-shadow: inset 0 0 0 2.5px #38BDF8; }
+.studio-canvas { width: 100%; height: 100%; display: block; min-height: 440px; }
 .studio-canvas-hud {
   position: absolute; left: 10px; bottom: 10px; pointer-events: none;
-  background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25);
-  color: #E2E8F0; border-radius: 7px; padding: 5px 9px; font-size: 11px;
+  background: rgba(9, 14, 26, 0.82); border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #CBD5E1; border-radius: 6px; padding: 4px 8px; font-size: 10.6px;
   font-family: var(--font-mono); backdrop-filter: blur(4px);
 }
 .studio-legend {
   position: absolute; right: 10px; top: 10px; pointer-events: none;
-  background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25);
-  color: #E2E8F0; border-radius: 7px; padding: 6px 9px; font-size: 10.8px;
+  background: rgba(9, 14, 26, 0.82); border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #E2E8F0; border-radius: 6px; padding: 5px 8px; font-size: 10.4px;
   display: flex; flex-direction: column; gap: 3px; backdrop-filter: blur(4px);
 }
 .studio-leg-row { display: flex; align-items: center; gap: 6px; }
-.studio-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.studio-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 .studio-layers {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  padding: 7px 12px; background: var(--surface); border-top: 1px solid var(--line);
-  font-size: 11.8px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  padding: 7px 10px; background: #111827; border-top: 1px solid #1F2937;
+  font-size: 11.2px;
 }
 .studio-layers label {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-  color: var(--ink); font-weight: 600; padding: 2px 7px; border-radius: 6px;
-  background: var(--sunk); border: 1px solid var(--line);
+  color: #CBD5E1; font-weight: 600; padding: 2px 7px; border-radius: 5px;
+  background: #1E293B; border: 1px solid #334155;
 }
-.studio-canvas-wrap.flash { box-shadow: inset 0 0 0 2.5px #38BDF8; }
-.studio-mini-btn.run.ok-flash { background: #10B981; border-color: #10B981; color: #fff; }
-.studio-ex-box {
-  margin-bottom: 14px; border: 1px solid var(--line); border-radius: 10px;
-  background: var(--surface-2); padding: 12px 14px;
-}
-.studio-ex-top {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 8px; margin-bottom: 8px;
-}
-.studio-ex-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
-.studio-ex-tab {
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  border-radius: 7px; padding: 4px 10px; font-size: 12px; font-weight: 600;
-  cursor: pointer; font-family: var(--font-body); transition: all 0.14s;
-}
-.studio-ex-tab:hover { border-color: var(--accent); color: var(--accent-ink); }
-.studio-ex-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.studio-ex-tab.done { border-color: var(--good); color: var(--ok-fg); background: var(--ok-bg); }
-.studio-ex-tab.done.active { background: var(--good); color: #fff; border-color: var(--good); }
-.studio-ex-body { font-size: 13px; color: var(--ink); line-height: 1.52; }
-.studio-ex-body p { margin: 0 0 8px; }
-.studio-ex-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
-.studio-ex-hint {
-  display: none; margin-top: 8px; padding: 9px 12px; border-radius: 8px;
-  background: var(--accent-soft); border-left: 3px solid var(--accent);
-  font-size: 12.4px; color: var(--ink);
-}
-.studio-ex-hint.open { display: block; }
-.studio-ex-checks {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
-}
-.ex-chk {
-  font-size: 11.8px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
-  font-family: var(--font-mono);
-}
-.ex-chk.pass { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--good); }
-.ex-chk.fail { background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--bad); }
 
 @media (max-width: 900px) {
   .topbar { padding: 0 12px; gap: 8px; }
@@ -997,95 +1043,111 @@ code {
         <a class="anchor-pill" href="#code-b4">Bài 4: Giải &amp; Vẽ Contour</a>
       </div>
 
-      <!-- INTERACTIVE 2-PANE CODE + LIVE 3D STUDIO -->
-      <div class="studio-card" id="code-studio">
-        <div class="studio-toolbar">
-          <div>
-            <h3 style="margin:0 0 3px">Studio Tự Code &amp; Xem Mô Hình 3D Trực Tiếp</h3>
-            <p style="margin:0;font-size:12.8px;color:var(--muted)">Ô 1 viết code cấu hình Python (<code>slab_cfg</code> hoặc <code>spec</code> 3D) kèm hướng dẫn chèn nhanh — Ô 2 hiển thị mô hình 3D xoay/zoom/pan tức thì.</p>
+      <!-- CODELEARN + FEM 3-PANE INTERACTIVE STUDIO -->
+      <div class="cl-shell" id="code-studio">
+        <!-- Unified Top Bar (CodeLearn style) -->
+        <div class="cl-topbar">
+          <div class="cl-top-left" id="studioExTabs">
+            <span class="cl-prog-pill" id="studioExProgress">0/6 Đạt</span>
+            <button type="button" class="cl-ex-pill active" data-ex="ex1"><span class="dot-done"></span>BT 1: Ô sàn</button>
+            <button type="button" class="cl-ex-pill" data-ex="ex2"><span class="dot-done"></span>BT 2: Lỗ mở</button>
+            <button type="button" class="cl-ex-pill" data-ex="ex3"><span class="dot-done"></span>BT 3: EC2 Lõi</button>
+            <button type="button" class="cl-ex-pill" data-ex="ex4"><span class="dot-done"></span>BT 4: Móng KPP</button>
+            <button type="button" class="cl-ex-pill" data-ex="ex5"><span class="dot-done"></span>BT 5: Khung 3D</button>
+            <button type="button" class="cl-ex-pill" data-ex="ex6"><span class="dot-done"></span>BT 6: Dàn 3D</button>
           </div>
-          <div class="studio-presets" id="studioPresets">
-            <button type="button" class="studio-preset-btn active" data-preset="slab3x3">1. Sàn phẳng 3×3</button>
-            <button type="button" class="studio-preset-btn" data-preset="eu01a">2. EU01A Lõi + Dầm chuyển</button>
-            <button type="button" class="studio-preset-btn" data-preset="eu01b">3. EU01B Móng KPP</button>
-            <button type="button" class="studio-preset-btn" data-preset="frame3d">4. Khung BTCT 3 tầng</button>
-            <button type="button" class="studio-preset-btn" data-preset="truss3d">5. Dàn thép 3D</button>
+          <div class="cl-top-right">
+            <select id="studioPresetSel" class="cl-select" aria-label="Chọn mẫu tự do">
+              <option value="">Mẫu tham khảo nhanh...</option>
+              <option value="slab3x3">Mẫu 1: Sàn phẳng 3×3 TCVN</option>
+              <option value="eu01a">Mẫu 2: EU01A Lõi + Dầm chuyển</option>
+              <option value="eu01b">Mẫu 3: EU01B Móng bè-cọc KPP</option>
+              <option value="frame3d">Mẫu 4: Khung BTCT 3 tầng</option>
+              <option value="truss3d">Mẫu 5: Cầu dàn thép 3D</option>
+            </select>
+            <button type="button" class="cl-btn run" id="studioRunBtn" title="Ctrl + Enter">▶ Chạy &amp; Vẽ 3D</button>
+            <button type="button" class="cl-btn submit" id="exCheckBtn">✓ Nộp bài</button>
           </div>
         </div>
 
-        <div class="studio-ex-box" id="studioExBox">
-          <div class="studio-ex-top">
-            <strong style="font-size:13.2px;color:var(--ink)">Bài tập thực hành tự code tay (6 cấp độ — có tự chấm điểm trên mô hình 3D):</strong>
-            <span id="studioExProgress" style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted)">Hoàn thành: 0/6</span>
-          </div>
-          <div class="studio-ex-tabs" id="studioExTabs">
-            <button type="button" class="studio-ex-tab active" data-ex="ex1">BT 1: Ô sàn đơn</button>
-            <button type="button" class="studio-ex-tab" data-ex="ex2">BT 2: Lỗ mở &amp; Mũ cột</button>
-            <button type="button" class="studio-ex-tab" data-ex="ex3">BT 3: Lõi vách &amp; Dầm chuyển</button>
-            <button type="button" class="studio-ex-tab" data-ex="ex4">BT 4: Móng bè-cọc KPP</button>
-            <button type="button" class="studio-ex-tab" data-ex="ex5">BT 5: Khung 3D 4 tầng</button>
-            <button type="button" class="studio-ex-tab" data-ex="ex6">BT 6: Dàn 3D tự khai nút</button>
-          </div>
-          <div class="studio-ex-body" id="studioExBody" style="margin-top:9px"></div>
-          <div class="studio-ex-actions">
-            <button type="button" class="studio-mini-btn run" id="exLoadStarter">✎ Nạp khung bài tập vào Ô 1</button>
-            <button type="button" class="studio-mini-btn" id="exCheckBtn">✓ Kiểm tra đáp án</button>
-            <button type="button" class="studio-mini-btn" id="exHintBtn">💡 Xem hướng dẫn từng bước</button>
-            <button type="button" class="studio-mini-btn" id="exSolBtn">👁 Xem lời giải mẫu</button>
-          </div>
-          <div class="studio-ex-hint" id="studioExHint"></div>
-          <div class="studio-ex-checks" id="studioExChecks"></div>
-        </div>
-
-        <div class="studio-grid">
-          <!-- PANE 1: CODE EDITOR + GUIDE -->
-          <div class="studio-pane">
-            <div class="studio-pane-hdr">
-              <span><span class="hdr-badge">Ô 1</span> Viết Code Python / Spec &amp; Hướng dẫn</span>
-              <div class="studio-hdr-actions">
-                <button type="button" class="studio-mini-btn run" id="studioRunBtn" title="Ctrl + Enter">▶ Chạy &amp; Vẽ 3D</button>
-                <button type="button" class="studio-mini-btn" id="studioCopyBtn">Sao chép</button>
-                <button type="button" class="studio-mini-btn" id="studioDlBtn">Tải .py</button>
-              </div>
+        <!-- 3-Column Workspace: Problem/Guide | Code IDE | FEM 3D Viewport -->
+        <div class="cl-workspace">
+          <!-- COL 1: CODELEARN PROBLEM & GUIDE -->
+          <div class="cl-problem">
+            <div class="cl-ptabs">
+              <button type="button" class="cl-ptab active" data-ptab="p-desc">Đề bài</button>
+              <button type="button" class="cl-ptab" data-ptab="p-guide">Hướng dẫn</button>
+              <button type="button" class="cl-ptab" data-ptab="p-sol">Lời giải</button>
             </div>
-            <textarea id="studioCode" class="studio-editor" spellcheck="false" aria-label="Ô viết code mô hình 3D InfoCAD"></textarea>
-            <div class="studio-status ok" id="studioStatus">Sẵn sàng — sửa thông số rồi bấm Ctrl+Enter hoặc ▶ Chạy &amp; Vẽ 3D.</div>
-            <div class="studio-guide">
-              <div class="studio-guide-top">
-                <strong>Hướng dẫn nhanh &amp; Chèn cấu kiện vào Ô 1:</strong>
-                <span style="font-size:11.2px">Hệ trục <code>z_axis="up"</code> (Z dương lên trên)</span>
+            <div class="cl-pbody">
+              <div class="cl-ppane active" id="p-desc">
+                <div id="studioExBody"></div>
+                <div style="margin-top:10px">
+                  <button type="button" class="cl-btn" id="exLoadStarter" style="width:100%;justify-content:center">✎ Nạp khung bài tập vào Editor</button>
+                </div>
+                <div style="margin-top:14px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)">Test Cases kiểm tra tự động</div>
+                <div class="cl-tc-list" id="studioExChecks"></div>
               </div>
-              <div class="studio-snippets">
-                <button type="button" class="studio-snip-btn" data-snip="opening">+ Lỗ mở</button>
-                <button type="button" class="studio-snip-btn" data-snip="drop">+ Mũ cột</button>
-                <button type="button" class="studio-snip-btn" data-snip="wall">+ Vách lõi</button>
-                <button type="button" class="studio-snip-btn" data-snip="transfer">+ Dầm chuyển</button>
-                <button type="button" class="studio-snip-btn" data-snip="pile">+ Cọc KPP</button>
-                <button type="button" class="studio-snip-btn" data-snip="load">+ Tải tập trung</button>
+
+              <div class="cl-ppane" id="p-guide">
+                <div style="font-weight:700;margin-bottom:6px;color:var(--ink)">Hướng dẫn từng bước:</div>
+                <div id="studioExHint" style="font-size:12.5px;line-height:1.58"></div>
+                <div style="margin-top:14px;font-weight:700;font-size:12px;color:var(--ink)">Chèn nhanh cấu kiện vào Editor:</div>
+                <div class="studio-snippets">
+                  <button type="button" class="studio-snip-btn" data-snip="opening">+ Lỗ mở</button>
+                  <button type="button" class="studio-snip-btn" data-snip="drop">+ Mũ cột</button>
+                  <button type="button" class="studio-snip-btn" data-snip="wall">+ Vách lõi</button>
+                  <button type="button" class="studio-snip-btn" data-snip="transfer">+ Dầm chuyển</button>
+                  <button type="button" class="studio-snip-btn" data-snip="pile">+ Cọc KPP</button>
+                  <button type="button" class="studio-snip-btn" data-snip="load">+ Tải tập trung</button>
+                </div>
+                <div style="margin-top:10px;font-weight:700;font-size:12px;color:var(--ink)">Từ khóa chuẩn (<code>z_axis="up"</code>):</div>
+                <ul class="cl-kw-list">
+                  <li><code>grid_x, grid_y</code>: Tọa độ trục [m]</li>
+                  <li><code>openings</code>: Khoét lỗ <code>&#123;x1, x2, y1, y2&#125;</code></li>
+                  <li><code>drop_panels</code>: Mũ cột dày hơn sàn</li>
+                  <li><code>wall_supports</code>: Tuyến vách <code>(x1,y1)→(x2,y2)</code></li>
+                  <li><code>transfer_beams</code>: Dầm chuyển <code>height, width</code></li>
+                  <li><code>pile_supports</code>: Cọc KPP <code>kz_mn_m</code></li>
+                  <li><code>point_loads</code>: Lực tập trung <code>fz_kn &lt; 0</code></li>
+                </ul>
               </div>
-              <ul class="studio-guide-list">
-                <li><code>grid_x, grid_y</code>: Tọa độ trục [m] (vd <code>[0, 8, 16]</code>)</li>
-                <li><code>openings</code>: Khoét lỗ <code>&#123;"x1", "x2", "y1", "y2"&#125;</code></li>
-                <li><code>drop_panels</code>: Mũ cột dày hơn <code>thickness_m</code></li>
-                <li><code>wall_supports</code>: Tuyến vách cứng <code>(x1,y1)→(x2,y2)</code></li>
-                <li><code>transfer_beams</code>: Dầm chuyển <code>height, width</code></li>
-                <li><code>pile_supports</code>: Cọc KPP <code>kz_mn_m</code> + nền <code>bedding_kz</code></li>
-                <li><code>point_loads</code>: Lực tập trung <code>fz_kn</code> (&lt;0 hướng xuống)</li>
-                <li><code>nodes / members / areas</code>: Dựng khung/dàn 3D tùy ý</li>
-              </ul>
+
+              <div class="cl-ppane" id="p-sol">
+                <p style="margin:0 0 8px;color:var(--muted);font-size:12.2px">Đối chiếu với code chuẩn rồi bấm nút bên dưới để nạp trực tiếp vào Editor và xem 3D:</p>
+                <button type="button" class="cl-btn run" id="exSolBtn" style="width:100%;justify-content:center">↳ Áp dụng lời giải vào Editor</button>
+                <pre class="cl-sol-pre" id="studioExSolPreview"></pre>
+              </div>
             </div>
           </div>
 
-          <!-- PANE 2: INTERACTIVE 3D VIEWER -->
-          <div class="studio-pane">
-            <div class="studio-pane-hdr">
-              <span><span class="hdr-badge">Ô 2</span> Mô hình 3D Tương tác</span>
-              <div class="studio-hdr-actions">
-                <button type="button" class="studio-mini-btn active" data-view="iso">3D Iso</button>
-                <button type="button" class="studio-mini-btn" data-view="top">Mặt bằng</button>
-                <button type="button" class="studio-mini-btn" data-view="front">Mặt đứng</button>
-                <button type="button" class="studio-mini-btn" data-view="side">Mặt bên</button>
-                <button type="button" class="studio-mini-btn" id="studioResetCam">Reset</button>
+          <!-- COL 2: CODELEARN DARK IDE EDITOR -->
+          <div class="cl-editor-pane">
+            <div class="cl-ide-hdr">
+              <span class="cl-ide-file">infocad_model.py</span>
+              <div class="cl-ide-actions">
+                <button type="button" class="cl-ide-btn" id="studioCopyBtn">Sao chép</button>
+                <button type="button" class="cl-ide-btn" id="studioDlBtn">Tải .py</button>
+              </div>
+            </div>
+            <div class="cl-code-wrap">
+              <div class="cl-gutter" id="studioGutter" aria-hidden="true">1</div>
+              <textarea id="studioCode" class="studio-editor" spellcheck="false" aria-label="Ô viết code mô hình 3D InfoCAD"></textarea>
+            </div>
+            <div class="studio-status ok" id="studioStatus">Sẵn sàng — sửa code rồi bấm ▶ Chạy &amp; Vẽ 3D (Ctrl+Enter).</div>
+          </div>
+
+          <!-- COL 3: FEM 3D CAD VIEWPORT -->
+          <div class="cl-fem-pane">
+            <div class="cl-fem-hdr">
+              <span>FEM 3D VIEWPORT</span>
+              <div class="cl-fem-btns">
+                <button type="button" class="studio-mini-btn active" data-view="iso">Iso</button>
+                <button type="button" class="studio-mini-btn" data-view="top">XY</button>
+                <button type="button" class="studio-mini-btn" data-view="front">XZ</button>
+                <button type="button" class="studio-mini-btn" data-view="side">YZ</button>
+                <button type="button" class="studio-mini-btn" id="studioWireBtn" title="Chuyển chế độ Khung dây / Vỏ đặc">Wire</button>
+                <button type="button" class="studio-mini-btn" id="studioResetCam">Fit</button>
               </div>
             </div>
             <div class="studio-canvas-wrap" id="studioCanvasWrap">
@@ -1096,17 +1158,17 @@ code {
                 <div class="studio-leg-row"><span class="studio-dot" style="background:#F59E0B"></span>Dầm / Thanh RS</div>
                 <div class="studio-leg-row"><span class="studio-dot" style="background:#A855F7"></span>Vách lõi</div>
                 <div class="studio-leg-row"><span class="studio-dot" style="background:#10B981"></span>Gối / Cọc KPP</div>
-                <div class="studio-leg-row"><span class="studio-dot" style="background:#EF4444"></span>Tải trọng / Lỗ mở</div>
+                <div class="studio-leg-row"><span class="studio-dot" style="background:#EF4444"></span>Tải / Lỗ mở</div>
               </div>
               <div class="studio-canvas-hud" id="studioHud">Kéo trái: Xoay 3D • Cuộn: Zoom • Shift+Kéo: Pan</div>
             </div>
             <div class="studio-layers">
-              <label><input type="checkbox" id="laySlab" checked> Sàn/Vỏ</label>
+              <label><input type="checkbox" id="laySlab" checked> Sàn</label>
               <label><input type="checkbox" id="layBeams" checked> Dầm/Cột</label>
-              <label><input type="checkbox" id="laySupports" checked> Gối/Vách/Cọc</label>
-              <label><input type="checkbox" id="layLoads" checked> Tải trọng</label>
+              <label><input type="checkbox" id="laySupports" checked> Gối/Cọc</label>
+              <label><input type="checkbox" id="layLoads" checked> Tải</label>
               <label><input type="checkbox" id="layNodes"> Nút</label>
-              <span id="studioStats" style="margin-left:auto;font-family:var(--font-mono);font-size:11.2px;color:var(--muted)">—</span>
+              <span id="studioStats" style="margin-left:auto;font-family:var(--font-mono);font-size:10.8px;color:#94A3B8">—</span>
             </div>
           </div>
         </div>
@@ -1693,6 +1755,7 @@ infocad_plot.plot(&quot;slab_contour&quot;, &quot;san_tu_code_design&quot;, r&qu
       }
     }
     if (o.scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
+    document.body.classList.toggle("wide-studio", tabId === "tab-code");
     if (tabId === "tab-code" && typeof window.__redrawStudio3D === "function") {
       requestAnimationFrame(() => window.__redrawStudio3D());
       setTimeout(() => window.__redrawStudio3D(), 80);
@@ -2661,7 +2724,19 @@ spec = {
     const ctx = studioCanvas.getContext("2d");
     const cam = { az: -0.68, el: 0.56, zoom: 1.0, panX: 0, panY: 0 };
     let model3D = null;
+    let wireframeMode = false;
     let dragging = false, panMode = false, lastX = 0, lastY = 0;
+
+    const gutterEl = document.getElementById("studioGutter");
+    function updateGutter() {
+      if (!gutterEl) return;
+      const lines = (studioCodeEl.value.match(/\n/g) || []).length + 1;
+      let s = "";
+      for (let i = 1; i <= lines; i++) s += i + (i < lines ? "\n" : "");
+      gutterEl.textContent = s;
+      gutterEl.scrollTop = studioCodeEl.scrollTop;
+    }
+    studioCodeEl.addEventListener("scroll", () => { if (gutterEl) gutterEl.scrollTop = studioCodeEl.scrollTop; });
 
     function fitBounds(m) {
       let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity, zmin = Infinity, zmax = -Infinity;
@@ -2758,7 +2833,7 @@ spec = {
           ctx.strokeStyle = "rgba(125, 211, 252, 0.52)";
           ctx.lineWidth = 0.85;
         }
-        ctx.fill();
+        if (!wireframeMode) ctx.fill();
         ctx.stroke();
       }
 
@@ -3192,67 +3267,128 @@ spec = {
     const exHintEl = document.getElementById("studioExHint");
     const exChecksEl = document.getElementById("studioExChecks");
     const exProgEl = document.getElementById("studioExProgress");
+    const exSolPrevEl = document.getElementById("studioExSolPreview");
+
+    const EX_DIFF = {
+      ex1: ["easy", "Cơ bản"],
+      ex2: ["easy", "Cơ bản"],
+      ex3: ["eu", "Châu Âu EC2"],
+      ex4: ["eu", "Móng KPP • EC2"],
+      ex5: ["mid", "Trung bình"],
+      ex6: ["hard", "Nâng cao 3D"]
+    };
+
+    function activatePTab(pid) {
+      document.querySelectorAll(".cl-ptab").forEach((b) => b.classList.toggle("active", b.getAttribute("data-ptab") === pid));
+      document.querySelectorAll(".cl-ppane").forEach((p) => p.classList.toggle("active", p.id === pid));
+    }
+    document.querySelectorAll(".cl-ptab").forEach((b) => {
+      b.addEventListener("click", () => activatePTab(b.getAttribute("data-ptab")));
+    });
 
     function renderExProgress() {
       const doneCount = Object.keys(STUDIO_EXERCISES).filter((k) => exDone[k]).length;
-      if (exProgEl) exProgEl.textContent = `Hoàn thành: ${doneCount}/${Object.keys(STUDIO_EXERCISES).length}`;
-      document.querySelectorAll(".studio-ex-tab").forEach((b) => {
+      if (exProgEl) exProgEl.textContent = `${doneCount}/${Object.keys(STUDIO_EXERCISES).length} Đạt`;
+      document.querySelectorAll(".cl-ex-pill").forEach((b) => {
         const k = b.getAttribute("data-ex");
         b.classList.toggle("done", !!exDone[k]);
         b.classList.toggle("active", k === currentExId);
       });
     }
 
-    function selectExercise(exId) {
+    function renderPendingChecks(ex) {
+      if (!exChecksEl) return;
+      try {
+        const dummy = ex.grade({}, { nodes: [], members: [], faces: [], supports: [], loads: [] }, { dx: 0, dy: 0, dz: 0 });
+        exChecksEl.innerHTML = dummy.map((c, idx) =>
+          `<div class="cl-tc-row"><span>TC ${idx + 1}: ${c.label}</span><span class="cl-tc-badge" style="color:var(--muted)">Chưa chấm</span></div>`
+        ).join("");
+      } catch (_) { exChecksEl.innerHTML = ""; }
+    }
+
+    function selectExercise(exId, loadCode) {
       const ex = STUDIO_EXERCISES[exId];
       if (!ex) return;
       currentExId = exId;
-      if (exBodyEl) exBodyEl.innerHTML = `<p><strong>${ex.title}:</strong> ${ex.desc}</p>`;
-      if (exHintEl) { exHintEl.innerHTML = ex.hint; exHintEl.classList.remove("open"); }
-      if (exChecksEl) exChecksEl.innerHTML = "";
+      const [dCls, dTxt] = EX_DIFF[exId] || ["easy", "Cơ bản"];
+      if (exBodyEl) {
+        exBodyEl.innerHTML = `<span class="cl-diff ${dCls}">${dTxt}</span><div style="font-weight:700;font-size:13.6px;margin-bottom:6px;color:var(--ink)">${ex.title}</div><p style="margin:0;color:var(--muted)">${ex.desc}</p>`;
+      }
+      if (exHintEl) exHintEl.innerHTML = ex.hint;
+      if (exSolPrevEl) exSolPrevEl.textContent = ex.solution;
+      renderPendingChecks(ex);
       renderExProgress();
+      if (loadCode) {
+        studioCodeEl.value = ex.starter;
+        updateGutter();
+        cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
+        runStudioCode(false);
+      }
     }
 
-    document.querySelectorAll(".studio-ex-tab").forEach((b) => {
-      b.addEventListener("click", () => selectExercise(b.getAttribute("data-ex")));
+    document.querySelectorAll(".cl-ex-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        activatePTab("p-desc");
+        selectExercise(b.getAttribute("data-ex"), true);
+      });
     });
     document.getElementById("exLoadStarter")?.addEventListener("click", () => {
       const ex = STUDIO_EXERCISES[currentExId];
       if (!ex) return;
       studioCodeEl.value = ex.starter;
+      updateGutter();
       cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
       runStudioCode(true);
-      if (exChecksEl) exChecksEl.innerHTML = '<span style="font-size:12px;color:var(--muted)">Đã nạp khung bài tập vào Ô 1 — hãy sửa các dòng <code># TODO</code> rồi bấm <strong>✓ Kiểm tra đáp án</strong>.</span>';
-    });
-    document.getElementById("exHintBtn")?.addEventListener("click", () => {
-      if (exHintEl) exHintEl.classList.toggle("open");
+      renderPendingChecks(ex);
     });
     document.getElementById("exSolBtn")?.addEventListener("click", () => {
       const ex = STUDIO_EXERCISES[currentExId];
       if (!ex) return;
       studioCodeEl.value = ex.solution;
+      updateGutter();
       cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
       runStudioCode(true);
+      activatePTab("p-desc");
     });
     document.getElementById("exCheckBtn")?.addEventListener("click", () => {
       const ex = STUDIO_EXERCISES[currentExId];
       const res = runStudioCode(true);
+      activatePTab("p-desc");
       if (!ex || !exChecksEl) return;
       if (!res) {
-        exChecksEl.innerHTML = '<span class="ex-chk fail">✗ Code đang lỗi cú pháp — hãy sửa lỗi đỏ bên dưới Ô 1 trước khi chấm.</span>';
+        exChecksEl.innerHTML = '<div class="cl-tc-row fail"><span>Lỗi cú pháp code — xem dòng đỏ cuối Editor</span><span class="cl-tc-badge">ERROR</span></div>';
         return;
       }
       const checks = ex.grade(res.cfg, res.model3D, res.bounds);
       const allPass = checks.every((c) => c.ok);
-      exChecksEl.innerHTML = checks.map((c) => `<span class="ex-chk ${c.ok ? "pass" : "fail"}">${c.ok ? "✓" : "✗"} ${c.label}</span>`).join("") +
-        (allPass ? '<span class="ex-chk pass" style="font-weight:800">★ HOÀN THÀNH XUẤT SẮC!</span>' : "");
+      exChecksEl.innerHTML = checks.map((c, idx) =>
+        `<div class="cl-tc-row ${c.ok ? "pass" : "fail"}"><span>TC ${idx + 1}: ${c.label}</span><span class="cl-tc-badge">${c.ok ? "PASS ✓" : "FAIL ✗"}</span></div>`
+      ).join("") + (allPass ? '<div class="cl-tc-row pass" style="font-weight:800;justify-content:center">★ TẤT CẢ TEST CASE ĐỀU ĐẠT!</div>' : "");
       if (allPass) {
         exDone[currentExId] = true;
         try { localStorage.setItem(LS_EX_DONE, JSON.stringify(exDone)); } catch (_) {}
         renderExProgress();
       }
     });
-    selectExercise("ex1");
+
+    // Preset dropdown (CodeLearn quick sandbox templates)
+    document.getElementById("studioPresetSel")?.addEventListener("change", (e) => {
+      const k = e.target.value;
+      if (!k || !STUDIO_PRESETS[k]) return;
+      studioCodeEl.value = STUDIO_PRESETS[k];
+      updateGutter();
+      cam.zoom = 1.0; cam.panX = 0; cam.panY = 0;
+      runStudioCode(true);
+    });
+
+    // FEM Wireframe toggle
+    document.getElementById("studioWireBtn")?.addEventListener("click", (e) => {
+      wireframeMode = !wireframeMode;
+      e.target.classList.toggle("active", wireframeMode);
+      drawStudio3D();
+    });
+
+    selectExercise("ex1", true);
 
     // Presets
     document.querySelectorAll(".studio-preset-btn").forEach((btn) => {
@@ -3293,15 +3429,17 @@ spec = {
           }
         }
         studioCodeEl.value = txt;
-        runStudioCode();
+        updateGutter();
+        runStudioCode(true);
       });
     });
 
     // Run / Copy / Download .py
     let debounceTimer = null;
     studioCodeEl.addEventListener("input", () => {
+      updateGutter();
       clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(runStudioCode, 320);
+      debounceTimer = setTimeout(() => runStudioCode(false), 320);
     });
     studioCodeEl.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runStudioCode(true); }
@@ -3384,9 +3522,8 @@ spec = {
       window.addEventListener("resize", drawStudio3D);
     }
 
-    // Load default preset
-    studioCodeEl.value = STUDIO_PRESETS.slab3x3;
-    runStudioCode();
+    // Initial gutter sync (BT 1 starter already loaded via selectExercise)
+    updateGutter();
   }
 })();
 </script>
